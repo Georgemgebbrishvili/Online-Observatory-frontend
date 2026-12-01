@@ -5,11 +5,12 @@ import { Body, Illumination, MoonPhase } from "astronomy-engine";
 /** The Moon on a night: how much of it is lit at the site's midnight, and whether it is growing. */
 export function moonThatNight(date: string, timezone: string) {
   // Midnight after the night's evening, on the site's clock: noon UTC of the date plus
-  // twelve hours, less the zone's offset.
+  // twelve hours, less the zone's offset. Both clocks are read back in the runtime's own
+  // zone so it cancels: the server (UTC) and a browser in Tbilisi must agree.
   const noon = new Date(`${date}T12:00:00Z`);
   const offsetMinutes =
     (new Date(noon.toLocaleString("en-US", { timeZone: timezone })).getTime() -
-      noon.getTime()) /
+      new Date(noon.toLocaleString("en-US", { timeZone: "UTC" })).getTime()) /
     60_000;
   const midnight = new Date(noon.getTime() + (12 * 60 - offsetMinutes) * 60_000);
   return {

@@ -419,6 +419,8 @@ export function createSky(canvas: HTMLCanvasElement, sky: StorySky, plan: SkyAim
 
   let point: SkyPoint & { hz: number } = { id: plan[0].aim, alt: 0, az: 0, slewing: false, x: 0.5, y: 0.5, hz: 0 };
   const draw = (min: number, motion?: SkyMotion): SkyPoint => {
+    // Not laid out yet (or hidden): a 0-px layer cannot be drawn, and the next resize redraws.
+    if (W < 1 || H < 1) return point;
     const key = `${self}|${min}|${version}|${W}x${H}`;
     if (layers.key !== key || !layers.back || !layers.front) {
       point = paintLayers(min);
