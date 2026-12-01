@@ -163,7 +163,7 @@ export const designSystemCopy = {
     titleSample: "The real sky",
     labelSample: "Tonight · Observatory",
     georgianLabelSample: "ამაღამ · ობსერვატორია",
-    georgianBodySample: "ტელესკოპი ნამდვილად მიბრუნდება შენ მიერ არჩეული ობიექტისკენ.",
+    georgianBodySample: "ტელესკოპი მიბრუნდება შენ მიერ არჩეული ობიექტისკენ.",
     typeScale: {
       display: "The real sky",
       hero: brand.en.tagline,
@@ -475,9 +475,9 @@ export const designSystemCopy = {
     titleSample: "The real sky",
     labelSample: "Tonight · Observatory",
     georgianLabelSample: "ამაღამ · ობსერვატორია",
-    georgianBodySample: "ტელესკოპი ნამდვილად მიბრუნდება შენ მიერ არჩეული ობიექტისკენ.",
+    georgianBodySample: "ტელესკოპი მიბრუნდება შენ მიერ არჩეული ობიექტისკენ.",
     typeScale: {
-      display: "ნამდვილი ცა",
+      display: "ღამის ცა",
       hero: brand.ka.tagline,
       h1: "ამაღამ ჰორიზონტის ზემოთ",
       h2: "ინსტრუმენტი მზადაა",

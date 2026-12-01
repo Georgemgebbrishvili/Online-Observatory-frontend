@@ -290,7 +290,7 @@ export const galleryPageCopy = {
   ka: {
     metadataTitle: "{target} — ტელესკოპით",
     metadataDescription: "{target}, {date}, პირდაპირ ობსერვატორიიდან.",
-    kicker: "გადაღებულია ნამდვილი ტელესკოპით",
+    kicker: "გადაღებულია ტელესკოპით",
     taken: "გადაღებულია",
     exposure: "ექსპოზიცია",
     stack: "დაგროვება",

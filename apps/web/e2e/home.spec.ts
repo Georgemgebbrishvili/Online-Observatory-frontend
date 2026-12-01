@@ -57,14 +57,14 @@ test("renders the Georgian hero and switches locale", async ({ page }) => {
   await page.goto("/ka");
 
   await expect(
-    page.getByRole("heading", { level: 1, name: "შენი დრო ნამდვილ ცასთან." }),
+    page.getByRole("heading", { level: 1, name: "შენი დრო ცასთან." }),
   ).toBeVisible();
   await expect(
     page.locator(".home-hero-actions").getByRole("link", { name: "დაჯავშნე სეანსი" }),
   ).toHaveAttribute("href", "/ka/app/book");
   // ADR-107: no caption, and the picture behind the sky is badged as a real photograph.
   await expect(page.getByText("ილუსტრაცია — არა ტელესკოპის გამოსახულება")).toHaveCount(0);
-  await expect(page.locator(".home-hero .hs-hud-badge dd")).toHaveText("ნამდვილი ფოტო");
+  await expect(page.locator(".home-hero .hs-hud-badge dd")).toHaveText("ფოტო");
   // Mkhedruli has no capitals: the headline and the labels are never uppercased.
   await expect(page.locator("h1.home-hero-title")).toHaveCSS("text-transform", "none");
   await expect(page.locator(".hs-label").first()).toHaveCSS("text-transform", "none");

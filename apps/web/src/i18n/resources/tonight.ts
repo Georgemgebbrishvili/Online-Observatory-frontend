@@ -59,7 +59,7 @@ export const tonightCopy = {
   ka: {
     metadataTitle: `ამაღამ, პირდაპირ · ${brand.ka.nominative}`,
     metadataDescription:
-      "უყურე ნამდვილ ტელესკოპს პირდაპირ ეთერში.",
+      "უყურე ტელესკოპს პირდაპირ ეთერში.",
     title: "ამაღამ, პირდაპირ",
     liveNow: "ახლა პირდაპირ",
     watching: "{target}, პირდაპირ ობსერვატორიიდან",

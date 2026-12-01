@@ -134,7 +134,7 @@ export const guideCopy: Record<Locale, Record<GuideId, GuideCopy>> = {
       faqTitle: "ხშირი კითხვები",
       faq: [
         {
-          question: "ეს ნამდვილი ტელესკოპია?",
+          question: "ტელესკოპს პირდაპირ ვუყურებ?",
           answer: `დიახ. ერთი ტელესკოპი ფერადი კამერით.`,
           link: { label: "ობსერვატორიის ნახვა", path: "observatory" },
         },
@@ -160,7 +160,7 @@ export const guideCopy: Record<Locale, Record<GuideId, GuideCopy>> = {
     },
     pricing: {
       eyebrow: "რას გაძლევს სეანსი",
-      title: "დრო ერთ ნამდვილ ტელესკოპთან.",
+      title: "დრო ერთ ტელესკოპთან.",
       lede: "სეანსის დროს მთელი ტელესკოპი შენია. რიგი არ არის.",
       faqTitle: "გადახდა და ფასები",
       faq: [

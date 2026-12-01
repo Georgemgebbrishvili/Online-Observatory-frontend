@@ -25,7 +25,7 @@ export const brand = {
     on: "სტელარზე",
     endorsement: "Astroman-ისგან",
     maker: "Astroman-ის პროდუქტი",
-    tagline: "შენი დრო ნამდვილ ცასთან.",
+    tagline: "შენი დრო ცასთან.",
     game: "სტელარ ექსპლორერი",
   },
 } as const;

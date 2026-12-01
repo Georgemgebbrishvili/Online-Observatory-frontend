@@ -786,7 +786,7 @@ const ka: ConsoleCopy = {
     stop: "გაჩერება",
     atLimit: { alt: "სიმაღლის ზღვარი", cordwrap: "კაბელის ზღვარი" },
     step: (arcmin) => `ნაბიჯი ${arcmin}′`,
-    operatorOnly: "ნამდვილ ინსტრუმენტზე მხოლოდ ოპერატორისთვის",
+    operatorOnly: "ტელესკოპზე მხოლოდ ოპერატორისთვის",
   },
   mount: {
     title: "მონტირების პარამეტრები",
