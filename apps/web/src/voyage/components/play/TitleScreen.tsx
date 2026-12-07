@@ -65,7 +65,7 @@ export function TitleScreen({ onStart, onMultiplayer }: TitleScreenProps) {
   return (
     <GameMenu className="game-title" ariaLabel={t('title')} backdrop="horizon">
       <div className="game-title__mark">
-        <p className="game-title__brand">Stellar</p>
+        <p className="game-title__brand">Stelar</p>
         <h1 className="game-title__name font-display">{t('title')}</h1>
         <p className="game-title__tagline">{t('tagline')}</p>
       </div>

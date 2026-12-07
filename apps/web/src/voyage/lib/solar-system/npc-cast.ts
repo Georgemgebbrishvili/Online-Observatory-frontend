@@ -312,7 +312,7 @@ export function alienMarketCast(spots: { x: number; z: number }[]): CastMember[]
   });
 }
 
-/** Stellar Station's people: the dock master, a broker, the lounge's bartender, a pilot between runs, and travellers. */
+/** Stelar Station's people: the dock master, a broker, the lounge's bartender, a pilot between runs, and travellers. */
 export function stationCast(spots: Record<string, { x: number; z: number }>): CastMember[] {
   const at = (k: string) => spots[k] ?? { x: 0, z: 0 };
   const vendor = { faction: 'crew' as const, role: 'vendor' as const, nerve: 0.6, temper: 0, sight: 30 };

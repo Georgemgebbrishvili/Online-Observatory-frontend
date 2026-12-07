@@ -166,7 +166,7 @@ export interface MissionsSetup {
   onComplete?: (id: string) => void;
   /** Run when a mission is taken on. */
   onStart?: (id: string) => void;
-  /** Anything outside the game a mission also waits on: in Stellar
+  /** Anything outside the game a mission also waits on: in Stelar
    *  Academy's children's mode, the lesson that teaches it. Asked fresh each
    *  time, so a lesson finished in another tab opens the mission. Left out,
    *  nothing outside the game holds a mission back. */

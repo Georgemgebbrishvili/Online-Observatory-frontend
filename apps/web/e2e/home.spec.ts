@@ -206,7 +206,7 @@ test("provides the complete public navigation on desktop and mobile", async ({
     ["Observatory", "/en/observatory"],
     ["Book", "/en/app/book"],
     ["Night Sky", "/en/sky"],
-    ["Stellar Explorer", "/en/explorer"],
+    ["Stelar Explorer", "/en/explorer"],
   ]) {
     await expect(
       publicNavigation.getByRole("link", { name: item, exact: true }),
@@ -457,7 +457,7 @@ test("the /app dashboard reads the platform, section by section", async ({ page 
 
   const observatory = page.locator(".home-observatory");
   await expect(
-    observatory.getByRole("heading", { name: "Stellar Observatory" }),
+    observatory.getByRole("heading", { name: "Stelar Observatory" }),
   ).toBeVisible();
   // ADR-109: the telescope is not described anywhere.
   await expect(page.getByText(/203 mm|2032 mm|Celestron|NexStar|Tbilisi/)).toHaveCount(0);
@@ -508,7 +508,7 @@ test("the observatory console stands by, unmarked, with the platform's name and 
   await expect(page.locator(".oh-head").getByText(/Simulated|Live/)).toHaveCount(0);
 
   // The one station is the platform's observatory; its forecast is the platform's.
-  await expect(page.locator(".oh-head .oh-bt b")).toHaveText("Stellar Observatory");
+  await expect(page.locator(".oh-head .oh-bt b")).toHaveText("Stelar Observatory");
   // ADR-053 §6 as amended: no stations the product has no plan behind.
   await expect(page.getByText("Coming soon")).toHaveCount(0);
   await expect(page.locator(".oh")).not.toHaveAttribute("aria-busy", "true");

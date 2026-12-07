@@ -78,7 +78,7 @@ const observatories = {
       id: observatoryId,
       slug: "tbilisi",
       kind: "FIRST_PARTY",
-      nameEn: "Stellar Tbilisi",
+      nameEn: "Stelar Tbilisi",
       nameKa: "სტელარი თბილისი",
       city: "Tbilisi",
       countryCode: "GE",
@@ -250,7 +250,7 @@ describe("readCapture", () => {
     expect(result).toMatchObject({
       kind: "ok",
       image: { kind: "ok", url: "http://storage.test/image/1?X-Amz-Signature=b" },
-      observatory: { nameEn: "Stellar Tbilisi" },
+      observatory: { nameEn: "Stelar Tbilisi" },
       timezone: "Asia/Tbilisi",
     });
     expect(platformRequest).toHaveBeenCalledWith(

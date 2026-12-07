@@ -15,7 +15,7 @@ const observatories = {
       id: observatoryId,
       slug: "tbilisi",
       kind: "FIRST_PARTY",
-      nameEn: "Stellar Tbilisi",
+      nameEn: "Stelar Tbilisi",
       nameKa: "სტელარი თბილისი",
       city: "Tbilisi",
       countryCode: "GE",
@@ -80,7 +80,7 @@ describe("readStatus", () => {
 
     expect(result.kind).toBe("ok");
     if (result.kind !== "ok") return;
-    expect(result.reading.observatoryName).toBe("Stellar Tbilisi");
+    expect(result.reading.observatoryName).toBe("Stelar Tbilisi");
     expect(result.reading.timezone).toBe("Asia/Tbilisi");
     expect(result.reading.conditions).not.toBeNull();
     expect(result.reading.uptime?.uptimePercent).toBe(99.5);

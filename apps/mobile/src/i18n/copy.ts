@@ -12,7 +12,7 @@ import type {
 export type Locale = "en" | "ka";
 
 const en = {
-  name: "Stellar",
+  name: "Stelar",
   tagline: "The real sky, live.",
   language: "ქართული",
   tabs: { tonight: "Tonight", book: "Slots", collection: "Collection", club: "Club", account: "Account" },
@@ -111,7 +111,7 @@ const en = {
   // Clients ADR-084: the Loyalty Club, as the website's /app/loyalty says it. Nothing is
   // sold or spent in the app: points are spent on the website.
   club: {
-    title: "Stellar Club",
+    title: "Stelar Club",
     member: "Member card",
     balance: "Points to spend",
     off: (percent: number) => `${percent}% off every session`,
@@ -133,7 +133,7 @@ const en = {
     invite: "Invite a friend",
     code: "Your code",
     share: "Share your link",
-    shareText: (link: string) => `Observe the real sky with me on Stellar: ${link}`,
+    shareText: (link: string) => `Observe the real sky with me on Stelar: ${link}`,
     history: "History",
     empty: "No points yet. Your first paid session earns them.",
     points: (points: string) => `${points} points`,

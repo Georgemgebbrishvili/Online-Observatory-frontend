@@ -114,8 +114,8 @@ describe("tonight", () => {
   });
 
   it("shows a demo prefix as a badge, keeping the name", () => {
-    expect(observatoryName("[DEMO] Stellar Tbilisi Observatory")).toEqual({ demo: true, name: "Stellar Tbilisi Observatory" });
+    expect(observatoryName("[DEMO] Stelar Tbilisi Observatory")).toEqual({ demo: true, name: "Stelar Tbilisi Observatory" });
     expect(observatoryName("[დემო] სტელარი")).toEqual({ demo: true, name: "სტელარი" });
-    expect(observatoryName("Stellar Tbilisi Observatory")).toEqual({ demo: false, name: "Stellar Tbilisi Observatory" });
+    expect(observatoryName("Stelar Tbilisi Observatory")).toEqual({ demo: false, name: "Stelar Tbilisi Observatory" });
   });
 });

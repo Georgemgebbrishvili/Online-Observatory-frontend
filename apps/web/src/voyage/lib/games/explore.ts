@@ -1,4 +1,4 @@
-// Stellar Explore — what a finished mission on the Moon is worth, server-safe.
+// Stelar Explore — what a finished mission on the Moon is worth, server-safe.
 //
 // The game keeps its own records on the device (achievements.ts). This is
 // the other half: which of those records the platform pays Stars for, and

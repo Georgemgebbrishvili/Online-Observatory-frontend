@@ -59,7 +59,7 @@ const icons = await readFile(fileURLToPath(new URL("../src/ui/icons.tsx", import
 const wordmark = /const wordmarkPath =\s*"([^"]+)"/.exec(icons)[1];
 const markSide = 300;
 const wordHeight = 74;
-const wordWidth = (wordHeight * 6020) / 712;
+const wordWidth = (wordHeight * 5234) / 712;
 const gap = 40;
 const left = (1024 - (markSide * 0.78 + gap + wordWidth)) / 2;
 const feature = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
@@ -72,7 +72,7 @@ const feature = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024
   <rect width="1024" height="500" fill="url(#glow)"/>
   <image x="${left - markSide * 0.11}" y="${250 - markSide / 2}" width="${markSide}" height="${markSide}"
     href="data:image/png;base64,${(await png(mark(markSide * 2, 0.78))).toString("base64")}"/>
-  <svg x="${left + markSide * 0.78 + gap}" y="${250 - wordHeight / 2}" width="${wordWidth}" height="${wordHeight}" viewBox="43 -700 6020 712">
+  <svg x="${left + markSide * 0.78 + gap}" y="${250 - wordHeight / 2}" width="${wordWidth}" height="${wordHeight}" viewBox="43 -700 5234 712">
     <path d="${wordmark}" fill="#F6F1E7"/>
   </svg>
 </svg>`);

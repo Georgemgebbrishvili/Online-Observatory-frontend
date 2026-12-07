@@ -19,7 +19,7 @@
 // the sky come from baked open data and astronomy-engine (world-earth-*).
 // The profile only holds what the shared rig reads before that loads.
 //
-// The rest of the Sun's planets, each with a small Stellar outpost
+// The rest of the Sun's planets, each with a small Stelar outpost
 // (world-outpost). Mercury is seen from near its dawn line, where the Sun
 // is a few degrees up and the ground is hot but not lethal; Venus from the
 // floor of its 92-bar air, at 464 °C, in a dim orange murk. The four giants
@@ -542,7 +542,7 @@ export const VENUS: WorldProfile = {
 // their sky: their moons along the plane of the equator, and on Saturn
 // the rings, a bright arch from horizon to horizon. ──
 const DECK_R = 42;
-/** Stellar Station's concourse deck, m. */
+/** Stelar Station's concourse deck, m. */
 const STATION_R = 40;
 
 /** Jupiter: 14° S, in the South Equatorial Belt just north of the Great Red
@@ -767,7 +767,7 @@ export const NEPTUNE: WorldProfile = {
   },
 };
 
-// ── Stellar Station: the hub in low Earth orbit, boarded from the dock
+// ── Stelar Station: the hub in low Earth orbit, boarded from the dock
 // alongside it. Its concourse is an open deck under the stars (spin gravity,
 // suits on), the station's ring arching overhead, and four hundred
 // kilometres below, Earth: the deck's "sea" is the ocean and the cloud. ──

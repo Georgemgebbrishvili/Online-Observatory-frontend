@@ -397,7 +397,7 @@
         "saturn": "Land at Saturn Outpost",
         "uranus": "Land at Uranus Outpost",
         "neptune": "Land at Neptune Outpost",
-        "station": "Board Stellar Station"
+        "station": "Board Stelar Station"
       },
       "jumpLabel": "Light-year jump",
       "jumpShort": "Jump",
@@ -502,7 +502,7 @@
           "temp": "−201 °C"
         },
         "station": {
-          "name": "Stellar Station",
+          "name": "Stelar Station",
           "descriptors": "Orbital hub · Spin gravity · Earth below",
           "temp": "21 °C inside"
         }
@@ -533,8 +533,8 @@
       "boardTap": "Tap to go aboard"
     },
     "moon": {
-      "place": "Stellar Base · Moon",
-      "descending": "Descending to Stellar Base",
+      "place": "Stelar Base · Moon",
+      "descending": "Descending to Stelar Base",
       "touchdown": "Touchdown in {n} s",
       "returnOrbit": "Return to orbit",
       "gravity": "Gravity",
@@ -580,7 +580,7 @@
         "lander": "Descent stage of the first crew",
         "flag": "Flag of Georgia",
         "seismometer": "Passive seismometer",
-        "sign": "Stellar Base — founded by Astroman, Tbilisi",
+        "sign": "Stelar Base — founded by Astroman, Tbilisi",
         "ourLander": "Your descent vehicle",
         "science": "Geology lab — bench and sample store",
         "logistics": "Rover bay and charger",
@@ -588,7 +588,7 @@
         "sinkhole": "Collapsed lava tube — keep back",
         "hatch": "Maintenance hatch",
         "telescope": "Telescope station — on the ridge",
-        "colonySite": "Stellar Colony — the shared build site"
+        "colonySite": "Stelar Colony — the shared build site"
       },
       "eva": "EVA",
       "pulse": "Pulse",
@@ -883,7 +883,7 @@
         },
         "observed": {
           "line": "{target} · {alt}° above the horizon",
-          "earth": "Earth never sets over Stellar Base: the near side always faces home.",
+          "earth": "Earth never sets over Stelar Base: the near side always faces home.",
           "jupiter": "Jupiter turns once in under ten hours — the fastest day of any planet.",
           "saturn": "Saturn's rings are mostly water ice, and only tens of metres thick.",
           "mars": "Mars has two moons, Phobos and Deimos, both likely captured asteroids.",
@@ -950,7 +950,7 @@
           "title": "Records",
           "note": "Kept on this device. Nothing was awarded.",
           "tonight": "See {target} over your sky tonight",
-          "first_steps": "First bootprints at Stellar Base",
+          "first_steps": "First bootprints at Stelar Base",
           "earthrise_photo": "Earthrise photographed from the ridge",
           "power_restored": "Base power restored",
           "telescope_calibrated": "Telescope platform calibrated",
@@ -974,7 +974,7 @@
     "loading": {
       "title": "Opening the solar system",
       "detail": "Charting every orbit for today",
-      "moon": "Descending to Stellar Base",
+      "moon": "Descending to Stelar Base",
       "moonDetail": "Preparing the surface",
       "gpu": "The graphics card reset — rebuilding the scene",
       "preflight": "Preflight",
@@ -1028,7 +1028,7 @@
           "rover": "Pressurised rover — 200 km on a charge",
           "landingZone": "Landing zone — keep clear",
           "ourLander": "Your descent vehicle",
-          "colonySite": "Stellar Colony — the shared build site",
+          "colonySite": "Stelar Colony — the shared build site",
           "town-street": "Dusthaven — the main street",
           "town-parts": "Parts & Repair — GRIT-4 fixes anything with a bolt in it",
           "town-hydro": "Hydro Market — greens grown under lamps",
@@ -1352,7 +1352,7 @@
           "power": "Solar array — sunlight here is nearly seven times stronger than on Earth",
           "dish": "Comms — dish on Earth, 4 to 12 minutes away",
           "sunshade": "Sun wall — keeps the habitats in shade",
-          "sign": "Stellar Outpost — Mercury",
+          "sign": "Stelar Outpost — Mercury",
           "landingZone": "Landing pad — keep clear",
           "ourLander": "Your ship",
           "secretBase": "A concrete portal dug into the hill"
@@ -1410,7 +1410,7 @@
           "power": "Stirling generator — plutonium heat turned into power",
           "cooler": "Cooler — pumps the heat out into 464 °C air",
           "dish": "Comms — radio goes straight through the clouds",
-          "sign": "Stellar Outpost — Venus",
+          "sign": "Stelar Outpost — Venus",
           "landingZone": "Landing pad — keep clear",
           "ourLander": "Your ship",
           "secretBase": "A concrete portal dug into the hill"
@@ -1469,7 +1469,7 @@
           "dish": "Comms — dish on Earth, 35 to 52 minutes away",
           "envelope": "Balloons — hot hydrogen holds the station up",
           "railing": "Railing — the cloud tops are 55 m below, and there is no ground under them",
-          "sign": "Stellar Outpost — Jupiter",
+          "sign": "Stelar Outpost — Jupiter",
           "landingZone": "Landing pad — keep clear",
           "ourLander": "Your ship"
         },
@@ -1521,7 +1521,7 @@
           "dish": "Comms — dish on Earth, 67 to 92 minutes away",
           "envelope": "Balloons — hot hydrogen holds the station up",
           "railing": "Railing — the cloud tops are 60 m below, and there is no ground under them",
-          "sign": "Stellar Outpost — Saturn",
+          "sign": "Stelar Outpost — Saturn",
           "landingZone": "Landing pad — keep clear",
           "ourLander": "Your ship"
         },
@@ -1573,7 +1573,7 @@
           "dish": "Comms — dish on Earth, 2.5 to 2.8 hours away",
           "envelope": "Balloons — hot hydrogen holds the station up",
           "railing": "Railing — the cloud tops are 50 m below, and there is no ground under them",
-          "sign": "Stellar Outpost — Uranus",
+          "sign": "Stelar Outpost — Uranus",
           "landingZone": "Landing pad — keep clear",
           "ourLander": "Your ship"
         },
@@ -1625,7 +1625,7 @@
           "dish": "Comms — dish on Earth, 4 to 4.3 hours away",
           "envelope": "Balloons — hot hydrogen holds the station up",
           "railing": "Railing — the cloud tops are 50 m below, and there is no ground under them",
-          "sign": "Stellar Outpost — Neptune",
+          "sign": "Stelar Outpost — Neptune",
           "landingZone": "Landing pad — keep clear",
           "ourLander": "Your ship"
         },
@@ -1651,8 +1651,8 @@
         }
       },
       "station": {
-        "place": "Stellar Station · low Earth orbit",
-        "loading": "Boarding Stellar Station",
+        "place": "Stelar Station · low Earth orbit",
+        "loading": "Boarding Stelar Station",
         "loadingDetail": "Docking clamps on — spin gravity 1 g, Earth 400 km below",
         "outside": "Outside",
         "crystals": "Crystals",
@@ -1685,7 +1685,7 @@
         },
         "readout": {},
         "banner": {
-          "arrived": "Stellar Station — welcome aboard",
+          "arrived": "Stelar Station — welcome aboard",
           "backAtBase": "Back at the station"
         }
       }
@@ -1728,7 +1728,7 @@
         "saturn": "Over Saturn",
         "uranus": "Over Uranus",
         "neptune": "Over Neptune",
-        "station": "On Stellar Station"
+        "station": "On Stelar Station"
       },
       "toast": {
         "joined": "{name} joined the room",
@@ -1744,7 +1744,7 @@
       "saveName": "Save",
       "nameLabel": "Your callsign",
       "guestName": "Pilot {tag}",
-      "signInForName": "Sign in to fly under your Stellar name",
+      "signInForName": "Sign in to fly under your Stelar name",
       "unreachable": "Can't reach the multiplayer server. Check your connection.",
       "reconnecting": "Connection lost — reconnecting…",
       "retry": "Try again",
@@ -1763,7 +1763,7 @@
       "badgeWorldAria": "{name}, {n} explorers — open the list"
     },
     "launch": "Launch Explorer",
-    "launchSub": "Land at Stellar Base on the Moon",
+    "launchSub": "Land at Stelar Base on the Moon",
     "controls": {
       "keys": {
         "mouse": "Mouse",
@@ -1830,7 +1830,7 @@
       "hoverMine": "Your {name} — X to remove",
       "hoverOther": "{name} — built by another player",
       "problem": {
-        "sitePrivate": "Too close to Stellar Base, a site or the colony",
+        "sitePrivate": "Too close to Stelar Base, a site or the colony",
         "siteColony": "Outside the colony ring",
         "overlap": "Something is already there",
         "blocked": "Blocked",
@@ -2104,7 +2104,7 @@
         "dock7": {
           "hello": "DOCK-7, traffic control. Your berth is logged. Suit integrity {integrity} percent. How can the station help?",
           "where": "Any gems lost on the deck?",
-          "lore": "Stellar Station: forty crew, a ring that turns once a minute for gravity, and a view of every sunrise on Earth. Sixteen of them a day."
+          "lore": "Stelar Station: forty crew, a ring that turns once a minute for gravity, and a view of every sunrise on Earth. Sixteen of them a day."
         },
         "voss": {
           "hello": "Halden Voss, Exchange. I buy what pilots find and sell what pilots need. Mostly shields.",
@@ -2135,7 +2135,7 @@
     }
   },
   "play": {
-    "title": "Stellar Explorer",
+    "title": "Stelar Explorer",
     "tagline": "The solar system, flown",
     "enter": "Enter the solar system",
     "enterSub": "Look around, then Explore to fly",
@@ -2144,7 +2144,7 @@
     "missions": "Missions",
     "settings": "Settings",
     "controls": "Controls",
-    "exit": "Back to Stellar",
+    "exit": "Back to Stelar",
     "paused": "Paused",
     "resume": "Resume",
     "pauseHint": "Esc — resume",
@@ -2158,7 +2158,7 @@
       "ready": "Ready",
       "scene": {
         "orbit": "Charting the orbits",
-        "moon": "Descending to Stellar Base",
+        "moon": "Descending to Stelar Base",
         "mars": "Descending to Mars",
         "proximaB": "Descending to Proxima b",
         "earth": "Descending to Tbilisi",
@@ -2168,7 +2168,7 @@
         "saturn": "Descending to Saturn Outpost",
         "uranus": "Descending to Uranus Outpost",
         "neptune": "Descending to Neptune Outpost",
-        "station": "Docking at Stellar Station"
+        "station": "Docking at Stelar Station"
       },
       "insertion": {
         "moon": "Orbit insertion — the Moon",
@@ -2212,7 +2212,7 @@
       "shellKeys": "Esc — pause · Tab — mission panel on the Moon · M — sound"
     },
     "missionsPanel": {
-      "moon": "Stellar Base expedition",
+      "moon": "Stelar Base expedition",
       "stage": {
         "survey": "Survey the mare",
         "drill": "Take the core",
@@ -2223,7 +2223,7 @@
       },
       "jobs": "{n} of {total} base jobs done",
       "discoveries": "{n} of {total} discoveries logged",
-      "empty": "Nothing logged yet. Land at Stellar Base to begin.",
+      "empty": "Nothing logged yet. Land at Stelar Base to begin.",
       "count": "{n} of {total} done",
       "state": {
         "done": "Done",
@@ -2232,8 +2232,8 @@
         "locked": "Locked",
         "lesson": "Learn it first"
       },
-      "academy": "In children's mode, each mission opens after its lesson in Stellar Academy.",
-      "academyAction": "Open Stellar Academy"
+      "academy": "In children's mode, each mission opens after its lesson in Stelar Academy.",
+      "academyAction": "Open Stelar Academy"
     },
     "qualityDrop": "Detail reduced to hold the frame rate — change it in Settings.",
     "stars": {
@@ -2266,8 +2266,8 @@
       "lead": "Fly the solar system with everyone online — no sign-in needed. Enter open space, or make a private room for friends.",
       "launch": "Launch",
       "share": "Share",
-      "shareTitle": "Stellar Explorer",
-      "shareText": "Fly with me in Stellar Explorer — room {code}",
+      "shareTitle": "Stelar Explorer",
+      "shareText": "Fly with me in Stelar Explorer — room {code}",
       "checking": "Checking your account…",
       "inRoom": "{place} · {n} aboard",
       "leaveToTitle": "Leave multiplayer"
@@ -2298,10 +2298,10 @@
           "brief": {
             "l1": "Good morning, crew. This is Tbilisi. Your first stop is close by: the Moon, about 384,000 km away.",
             "l2": "Light gets there in just over a second. The Moon has no air, so no wind or rain ever wears its footprints away.",
-            "l3": "Land at Stellar Base, check your suit and take your first steps. We're listening."
+            "l3": "Land at Stelar Base, check your suit and take your first steps. We're listening."
           },
           "obj": {
-            "land": "Fly to the Moon and land at Stellar Base",
+            "land": "Fly to the Moon and land at Stelar Base",
             "firstSteps": "Finish First Steps at the base"
           },
           "done": "Footprints on the Moon can last for millions of years — there is no wind or rain to wipe them out."

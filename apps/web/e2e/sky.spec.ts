@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // ADR-085: the Night Sky. A smoke test: the page draws (or keeps its list without WebGL),
 // the clock's sheet moves time, and search flies to an object and opens its panel, whose
-// "Observe it with Stellar" links to the booking board with the object chosen.
+// "Observe it with Stelar" links to the booking board with the object chosen.
 
 const firstCompile = 90_000;
 
@@ -34,7 +34,7 @@ test("the Night Sky draws, its time bar moves time, and search finds Saturn", as
   await expect(panel).toContainText("Distance");
   await expect(panel).toContainText("Right ascension");
   await expect(panel).toContainText("Illustration — not telescope output");
-  await expect(panel.getByRole("link", { name: "Observe it with Stellar" })).toHaveAttribute(
+  await expect(panel.getByRole("link", { name: "Observe it with Stelar" })).toHaveAttribute(
     "href",
     "/en/app/book?target=saturn",
   );
@@ -86,7 +86,7 @@ test("on a phone the sky is the whole screen, and the panel opens folded", async
   const stage = await page.locator(".sky-stage").boundingBox();
   expect(stage).toMatchObject({ x: 0, y: 0, width: 390, height: 844 });
   await expect(page.locator("nav.phone-tab-bar")).toBeHidden();
-  await expect(page.getByRole("link", { name: "Back to Stellar" })).toHaveAttribute("href", "/en");
+  await expect(page.getByRole("link", { name: "Back to Stelar" })).toHaveAttribute("href", "/en");
 
   const search = page.getByRole("combobox", { name: "Find in the sky" });
   await search.fill("Polaris");

@@ -1,4 +1,4 @@
-# Stellar mobile
+# Stelar mobile
 
 The Expo app (ADR-059). It has its own install: run everything from this folder.
 
@@ -30,7 +30,7 @@ website. No iOS store build exists until Apple enrolment clears.
 
 `android/` is generated (continuous native generation) and never committed; app.json and
 `plugins/android-release.js` hold its configuration. A release build reads
-`.env.production`, so it talks to `https://stellar.astroman.ge`.
+`.env.production`, so it talks to `https://stelar.ge`.
 
 ```sh
 export JAVA_HOME=<a JDK 17>  ANDROID_HOME=~/Library/Android/sdk

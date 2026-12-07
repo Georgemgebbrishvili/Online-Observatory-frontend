@@ -112,7 +112,7 @@ export function makeMoonMissions(world: MissionPropsWorld, opts: MoonMissionsOpt
     missions: MOON_MISSIONS,
     bus: world.bus,
     store: opts.free ? freeFlyStore(store) : store,
-    // In Stellar Academy's children's mode each mission waits for the lesson
+    // In Stelar Academy's children's mode each mission waits for the lesson
     // that teaches it; everywhere else the gate is always open. In Free Fly
     // there are no missions to take on, so nothing waits for anything.
     gate: opts.free ? () => false : academyMissionGate(),

@@ -4,7 +4,7 @@
 // there — on Mars the base and its readouts, on Proxima b the biosphere and
 // the people who live in it; on Earth, Tbilisi (world-earth), with its own
 // ground, sky and air, and no helmet; on Mercury, Venus and the four giants
-// a small Stellar outpost (world-outpost) with its own readouts. The giants
+// a small Stelar outpost (world-outpost) with its own readouts. The giants
 // have no ground: the floor there is the outpost's deck, floating over a sea
 // of cloud (world-terrain, world-cloud-sea), with no dust and no prints.
 // On the worlds flown down to from orbit (planet-frame `isGlobeWorld`) the
@@ -352,7 +352,7 @@ export async function makeWorldSurface(mount: HTMLElement, world: WorldId, opts:
     pois.push(...base.pois);
     for (const i of base.interactables) interactions.add(i);
   }
-  // Stellar Station's concourse (the station only).
+  // Stelar Station's concourse (the station only).
   const station = world === 'station' && profile.deck ? makeStation(kit, profile.deck.radius, lite) : null;
   if (station) {
     scene.add(station.group);

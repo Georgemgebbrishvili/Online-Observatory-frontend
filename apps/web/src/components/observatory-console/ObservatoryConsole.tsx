@@ -595,7 +595,7 @@ function SimConsole({ locale, tonight, nodeCloud, observatoryName }: Observatory
       const stamp = new Date(capturedAt).toISOString().replace(/[:.]/g, '-').slice(0, 19);
       const n = frames.length + 1;
       const frame: Frame = {
-        id: `${stamp}-${n}`, n, dataUrl, filename: `stellar_${stamp}_${target.id}.png`, hash,
+        id: `${stamp}-${n}`, n, dataUrl, filename: `stelar_${stamp}_${target.id}.png`, hash,
         targetName: shortName(target), subs, exposureSec: exp, gain, startedAt: startedAtMs, capturedAt,
         optics: `${Math.round(focal)} MM · F/${fRatio.toFixed(1).replace(/\.0$/, '')}`, scale: `${fov.plateScaleArcsecPx.toFixed(2)}″ / PX`,
         seeing: `${seeing.toFixed(1)}″`, stationName: station.name,

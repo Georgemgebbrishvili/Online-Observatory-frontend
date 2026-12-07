@@ -83,7 +83,7 @@ export const GEM_LANDING: Record<GemWorld, { x: number; z: number }> = {
 };
 /** The roofs: where a gem sits on top of a building, and how high its centre is over the floor. */
 const ROOFS: Partial<Record<GemWorld, { x: number; z: number; alt: number }[]>> = {
-  // Stellar Base's three domes (moon-base: DOME_TOP 9 m, a beacon on top).
+  // Stelar Base's three domes (moon-base: DOME_TOP 9 m, a beacon on top).
   moon: [{ x: -21, z: -18, alt: 10.4 }, { x: 0, z: -26, alt: 10.4 }, { x: 21, z: -18, alt: 10.4 }],
   // Mars Base's bermed habitats (world-mars-base: the heap tops out near 6.6 m).
   mars: [{ x: -16, z: -52, alt: 7.8 }, { x: 0, z: -58, alt: 7.8 }, { x: 16, z: -52, alt: 7.8 }],

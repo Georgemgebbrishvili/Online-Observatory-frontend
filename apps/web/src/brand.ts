@@ -1,7 +1,7 @@
 /**
  * The product name, and every form of it a customer can read.
  *
- * "Stellar / სტელარი" is provisional (ADR-025). Georgian declines the name, so one
+ * "Stelar / სტელარი" is provisional (ADR-025). Georgian declines the name, so one
  * token cannot stand in for it: each sentence names the case it needs. A guard test
  * fails if the name is spelled out anywhere else in `src`.
  *
@@ -10,13 +10,13 @@
  */
 export const brand = {
   en: {
-    name: "Stellar",
-    siteName: "Stellar by Astroman",
+    name: "Stelar",
+    siteName: "Stelar by Astroman",
     endorsement: "by Astroman",
     maker: "an Astroman product",
     tagline: "The real sky, live.",
     /** The game in the header (ADR-057). */
-    game: "Stellar Explorer",
+    game: "Stelar Explorer",
   },
   ka: {
     nominative: "სტელარი",

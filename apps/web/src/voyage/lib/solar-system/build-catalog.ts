@@ -1,6 +1,6 @@
 // What a player can build, and how each piece is drawn. The sizes and names
 // live in build-rules (the server reads them too); this file adds the
-// builder for each one, from the same parts kit as Stellar Base, so a
+// builder for each one, from the same parts kit as Stelar Base, so a
 // player's habitat stands next to the base's own and looks like it came off
 // the same lander.
 //

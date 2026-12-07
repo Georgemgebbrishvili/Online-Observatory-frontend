@@ -1,4 +1,4 @@
-// Stellar Academy: what a child has done, kept on the device.
+// Stelar Academy: what a child has done, kept on the device.
 //
 // One versioned key. Nothing here leaves the device: no account, no name
 // sent anywhere, no analytics. A parent account and syncing between devices

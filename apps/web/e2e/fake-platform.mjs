@@ -220,13 +220,13 @@ const observatories = zListBookableObservatoriesResponse.parse({
       id: observatoryId,
       slug: "stellar",
       kind: "FIRST_PARTY",
-      nameEn: "Stellar Observatory",
+      nameEn: "Stelar Observatory",
       nameKa: "სტელარის ობსერვატორია",
       city: "",
       countryCode: "GE",
       timezone: "Asia/Tbilisi",
       telescope: {
-        manufacturer: "Stellar",
+        manufacturer: "Stelar",
         model: "Main telescope",
         apertureMm: 203,
         focalLengthMm: 2032,
@@ -2034,7 +2034,7 @@ const routes = {
           {
             id: observatoryId,
             slug: "stellar",
-            nameEn: "Stellar Observatory",
+            nameEn: "Stelar Observatory",
             nameKa: "სტელარის ობსერვატორია",
             mode: "SIMULATED",
             isDemo: false,
@@ -2047,7 +2047,7 @@ const routes = {
                 {
                   id: hardwareTestObservatoryId,
                   slug: "stellar-tbilisi-hardware",
-                  nameEn: "Stellar Observatory — hardware test",
+                  nameEn: "Stelar Observatory — hardware test",
                   nameKa: "სტელარის ობსერვატორია — აპარატურის ტესტი",
                   mode: "SIMULATED",
                   isDemo: false,

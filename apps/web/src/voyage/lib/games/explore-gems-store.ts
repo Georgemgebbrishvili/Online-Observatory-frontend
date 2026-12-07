@@ -1,6 +1,6 @@
 // The leaderboard's shapes, for the game's panel. Skychaser keeps no gem
 // store of its own (it has no game accounts, so the panel shows only the
-// device's gems); the Stellar platform's store answers these shapes.
+// device's gems); the Stelar platform's store answers these shapes.
 
 export interface GemStanding {
   points: number

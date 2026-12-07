@@ -25,7 +25,7 @@ interface Progress { missions: { id: string; state: MissionState }[]; discoverie
 
 /** The five Moon missions as the store has them: done, the one being flown
  *  (or the first that can be), the others that could be taken on, those
- *  still behind one that has not, and (in Stellar Academy's children's mode)
+ *  still behind one that has not, and (in Stelar Academy's children's mode)
  *  those waiting for their lesson. Pure, so it is tested. */
 export function missionStates(done: readonly string[], active: string, gate: (id: string) => boolean = () => true): { id: string; state: MissionState }[] {
   let next = MOON_MISSIONS.find((m) => m.id === active && !done.includes(m.id) && gate(m.id))?.id ?? '';

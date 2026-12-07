@@ -53,7 +53,7 @@ export interface BuildSite {
   keepOut: readonly Circle[];
 }
 
-// The Moon. Stellar Base keeps a 60 m circle round its pad (moon-terrain's
+// The Moon. Stelar Base keeps a 60 m circle round its pad (moon-terrain's
 // PAD_CENTER, 0, −6); the expedition's sites, the telescope on the ridge and
 // the sinkhole keep their own ground. The colony is east of the base, on the
 // open mare between the pad and the anomaly crater. The walk ends at 165 m;
@@ -64,7 +64,7 @@ const MOON: BuildSite = {
   reach: 155,
   colonyMargin: 6,
   keepOut: [
-    { x: 0, z: -6, r: 60 },    // Stellar Base: habitats, zones, pad and landing zone
+    { x: 0, z: -6, r: 60 },    // Stelar Base: habitats, zones, pad and landing zone
     { x: -58, z: -44, r: 14 }, // the telescope station (moon-base-zones TELESCOPE_SITE)
     { x: 94, z: -72, r: 14 },  // the sinkhole (moon-sinkhole SINKHOLE)
     { x: -96, z: 62, r: 14 },  // the survey site (moon-mission SURVEY_SITE)

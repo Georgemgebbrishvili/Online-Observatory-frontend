@@ -1,4 +1,4 @@
-// Where Stellar Academy meets Stellar Explore: in children's mode a Moon
+// Where Stelar Academy meets Stelar Explore: in children's mode a Moon
 // mission opens only once the lesson that teaches it is finished. This file
 // is small on purpose: the game imports it, and it must not pull the course
 // content (or React) into the game's chunk.

@@ -51,7 +51,7 @@ export interface PlanetBody {
 }
 
 /**
- * The bodies. Sites: the Moon's Stellar Base near the south pole (moon-sky
+ * The bodies. Sites: the Moon's Stelar Base near the south pole (moon-sky
  * BASE_SITE), Mars at Jezero crater, Earth at the Tbilisi data's origin
  * (public/explore/tbilisi/manifest.json), Mercury on the smooth volcanic
  * plains inside the peak ring of Rachmaninoff basin, Venus on the lowland

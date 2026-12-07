@@ -1,6 +1,6 @@
 // Who is playing, as far as the game needs to know. The game never calls a
 // sign-in library itself: the page that hosts it provides this, so the same
-// game runs on the Stellar platform (Privy, Stars credits, shared rooms and
+// game runs on the Stelar platform (Privy, Stars credits, shared rooms and
 // bases) and on a host with no accounts at all.
 
 import { createContext, useContext } from 'react';

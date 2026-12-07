@@ -77,7 +77,7 @@ test("a capture shows its provenance and mints downloads on the click", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "Hercules Cluster" }),
   ).toBeVisible();
-  await expect(page.getByText("Stellar Observatory")).toBeVisible();
+  await expect(page.getByText("Stelar Observatory")).toBeVisible();
   await expect(page.getByText("Simulator, not the telescope")).toBeVisible();
   await expect(page.getByText("f/6.3, with reducer")).toBeVisible();
   await expect(page.getByText("948 mm")).toBeVisible();

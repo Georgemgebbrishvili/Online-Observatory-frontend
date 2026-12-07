@@ -198,12 +198,12 @@ describe("MissionWatch", () => {
     expect(FakeSocket.all).toHaveLength(0);
   });
 
-  it("names an owner without a display name as a Stellar observer", () => {
+  it("names an owner without a display name as a Stelar observer", () => {
     render(<MissionWatch view={view({ ownerDisplayName: null })} locale="en" />);
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "A Stellar observer is observing Saturn.",
+        name: "A Stelar observer is observing Saturn.",
       }),
     ).toBeVisible();
   });

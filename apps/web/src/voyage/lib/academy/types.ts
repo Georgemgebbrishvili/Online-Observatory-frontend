@@ -1,4 +1,4 @@
-// Stellar Academy: the shape of a course. Plain data, no React, no storage:
+// Stelar Academy: the shape of a course. Plain data, no React, no storage:
 // the content files (course-*.ts) fill these in, the engine (engine.ts)
 // checks answers and keeps score, the store (store.ts) remembers progress.
 //
@@ -65,7 +65,7 @@ export interface Card {
   image: string;
 }
 
-/** What a finished lesson opens in Stellar Explore. */
+/** What a finished lesson opens in Stelar Explore. */
 export interface MissionUnlock {
   /** Which world's missions (only the Moon has missions so far). */
   world: 'moon';

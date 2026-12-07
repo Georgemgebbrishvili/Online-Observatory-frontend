@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { brand } from "./brand";
 
 const src = import.meta.dirname;
-const spelled = /Stellar|STELLAR|სტელარ/;
+const spelled = /Stell?ar|STELL?AR|სტელარ/;
 
 function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

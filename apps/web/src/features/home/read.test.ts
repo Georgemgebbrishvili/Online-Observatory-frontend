@@ -27,7 +27,7 @@ const observatories = {
       id: observatoryId,
       slug: "tbilisi",
       kind: "FIRST_PARTY",
-      nameEn: "Stellar Tbilisi",
+      nameEn: "Stelar Tbilisi",
       nameKa: "სტელარი თბილისი",
       city: "Tbilisi",
       countryCode: "GE",

@@ -1,4 +1,4 @@
-// The small Stellar outposts on Mercury, Venus and the four giants: one
+// The small Stelar outposts on Mercury, Venus and the four giants: one
 // builder, styled per world, out of the same kit as Mars Base and the Moon
 // (moon-kit) and folded into a few draw calls (moon-batch).
 //

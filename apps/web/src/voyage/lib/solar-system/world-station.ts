@@ -1,4 +1,4 @@
-// Stellar Station's concourse: the hub in low Earth orbit that a ship docked
+// Stelar Station's concourse: the hub in low Earth orbit that a ship docked
 // alongside can board. A round deck open to space (spin gravity, suits on),
 // railed at the edge; the station's spin ring arching overhead with its
 // windows lit and spokes to the hub; and round the deck the places people
