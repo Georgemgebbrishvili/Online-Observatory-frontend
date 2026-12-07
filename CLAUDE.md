@@ -1,13 +1,13 @@
 @AGENTS.md
 
-# STELLAR BY ASTROMAN — PROJECT INSTRUCTIONS
+# STELAR BY ASTROMAN — PROJECT INSTRUCTIONS
 
 ## Product
 
-Stellar — Georgian **სტელარი** — is a Live Remote Observatory in Tbilisi, Georgia.
+Stelar — Georgian **სტელარი** — is a Live Remote Observatory in Tbilisi, Georgia.
 
 The product was called Darkview until 2026-09-24. ADR-025 renamed it and splits the
-work in two: customer-visible strings are Stellar now, while identifiers — `@darkview/*`,
+work in two: customer-visible strings are Stelar now (ADR-112: Stellar became Stelar on 2026-12-07, at stelar.ge), while identifiers — `@darkview/*`,
 `DARKVIEW_PLATFORM_API_URL`, the session cookies, the repository names and every
 `darkview` string inside `packages/contracts/` — stay as they are until
 `darkview-platform` renames in lockstep. An identifier reading `darkview` is correct
@@ -47,7 +47,7 @@ Clients never touch hardware.
 ```
 web / mobile
     |  HTTPS + WSS
-Stellar cloud + mission orchestrator
+Stelar cloud + mission orchestrator
     |  authenticated OUTBOUND WSS (observatory dials out)
 Observatory Agent (Python 3.12)
     |  Alpaca HTTP (mount)  +  ZWO ASI SDK (camera)
@@ -144,7 +144,7 @@ copying a released version across from `darkview-platform`, running
 
 ## Repository boundary
 
-This repository is the client half of Stellar: the website and the mobile application.
+This repository is the client half of Stelar: the website and the mobile application.
 The Observatory Agent, API, realtime service and database live in `darkview-platform`.
 
 Every server-side capability arrives over HTTP through `apps/web/src/lib/platform/`.
@@ -218,8 +218,8 @@ rejected after `expiresAt`, and rejected if the session is not the current owner
 ## Design and brand
 
 Source: ADR-052, brought up to date by ADR-075 — every surface takes the maintainer's Skychaser visuals
-(`https://skychaser.io`, code in `~/Desktop/Skychaser/app`); the name stays Stellar
-(ADR-025). Essence — a quiet, premium interface between one person and one real
+(`https://skychaser.io`, code in `~/Desktop/Skychaser/app`); the name is Stelar
+(ADR-025, ADR-112). Essence — a quiet, premium interface between one person and one real
 telescope.
 
 Tagline: *The real sky, live.*
@@ -231,9 +231,9 @@ fill: Skychaser's poster button, vermilion `#D9442A`→`#B8321F` with cream `#FF
 hard print shadow, buttons and chips at 10px; the session ticket on cream stock `#EFE3C4` · gold `#E2B85A` for simulated and done · green `#2ECC71`
 for LIVE · focus ring `#F0785A`. The observatory console and the live room take Skychaser's own console red on near-black
 (ADR-075). Nothing reads below 13 px; pages carry no title block, and the header carries
-Observatory, Book, Stellar Explorer, with only the language and a profile menu on its
+Observatory, Book, Stelar Explorer, with only the language and a profile menu on its
 right (ADR-057). The lockup is the Skychaser kit's comet mark beside
-STELLAR in Archivo Expanded Black. Type: Anton, Oswald, Geist, JetBrains Mono; Georgian in
+STELAR in Archivo Expanded Black. Type: Anton, Oswald, Geist, JetBrains Mono; Georgian in
 Noto Sans Georgian and FiraGO, never uppercased or tracked.
 
 Since ADR-108 the surface is plain: no glow under buttons or behind cards, no horizon,
