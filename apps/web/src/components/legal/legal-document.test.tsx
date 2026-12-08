@@ -57,7 +57,7 @@ describe("LegalDocumentPage", () => {
     );
 
     const note = screen.getByRole("note");
-    expect(note).toHaveTextContent("7 of 8 sections are awaiting legal review.");
+    expect(note).toHaveTextContent("7 of 9 sections are awaiting legal review.");
     expect(note).toHaveTextContent(legalCopy.en.pendingDetail);
     expect(
       screen.getAllByText(legalCopy.en.pendingDetail, { exact: false }),

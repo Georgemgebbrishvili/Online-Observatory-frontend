@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { AmbientLight } from "@/components/layout/ambient-light";
+import { Analytics } from "@/components/layout/analytics";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, locales } from "@/i18n/config";
@@ -79,6 +80,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         {children}
         <AmbientLight />
         <SmoothScroll />
+        <Analytics />
       </body>
     </html>
   );

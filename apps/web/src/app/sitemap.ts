@@ -13,6 +13,10 @@ const publicRoutes = [
   { path: "/tonight", changeFrequency: "daily", priority: 0.6 },
   { path: "/sky", changeFrequency: "daily", priority: 0.6 },
   { path: "/gift", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/status", changeFrequency: "daily", priority: 0.4 },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/refunds", changeFrequency: "yearly", priority: 0.2 },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

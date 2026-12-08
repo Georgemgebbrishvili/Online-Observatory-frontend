@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { GiftCard } from "@/components/gift/gift-card";
 import { PrintButton } from "@/components/gift/print-button";
 import { PaymentNotice } from "@/components/payment/payment-notice";
+import { TrackPayment } from "@/components/payment/track-payment";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Container } from "@/components/ui/container";
@@ -104,17 +105,25 @@ export default async function GiftDetailPage({ params, searchParams }: GiftDetai
     );
   }
 
+  const query = await searchParams;
   return (
     <div className="site-frame">
       <SiteHeader locale={locale} navigation={dictionary.navigation} />
       <main className="public-page gift-page" id="main-content">
         <Container>
           <h1 className="visually-hidden">{copy.detail.metadataTitle}</h1>
-          <PaymentNotice
-            locale={locale}
-            query={await searchParams}
-            retryHref={`/${locale}/gift`}
-          />
+          <PaymentNotice locale={locale} query={query} retryHref={`/${locale}/gift`} />
+          {gift ? (
+            <TrackPayment
+              category="gift"
+              id={gift.id}
+              paid={gift.status === "ACTIVE" || gift.status === "REDEEMED"}
+              priceMinor={gift.priceMinor}
+              createdAt={gift.createdAt}
+              payment={typeof query.payment === "string" ? query.payment : undefined}
+              code={typeof query.code === "string" ? query.code : undefined}
+            />
+          ) : null}
           {body}
         </Container>
       </main>

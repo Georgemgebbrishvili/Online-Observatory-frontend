@@ -104,6 +104,13 @@ export const legalCopy: Record<Locale, LegalCopy> = {
               "Signing in sets session cookies in your browser. They exist to keep you signed in and to protect the forms you submit against cross-site request forgery. They are not advertising cookies and they do not follow you to other sites.",
             ],
           },
+          {
+            heading: "Visit statistics",
+            status: "decided",
+            body: [
+              "We count visits with Google Analytics 4: which pages are opened, and when a booking, a payment, a capture or a session ends. It sets its own cookies and does not receive your name, email or payment details. Advertising features are off.",
+            ],
+          },
           { heading: `What ${brand.en.name} collects`, status: "pending" },
           { heading: "Your captures and your Collection", status: "pending" },
           { heading: "Payment information", status: "pending" },
@@ -209,6 +216,13 @@ export const legalCopy: Record<Locale, LegalCopy> = {
             status: "decided",
             body: [
               "შესვლისას ბრაუზერში იწერება სესიის ქუქი-ფაილები. ისინი საჭიროა იმისთვის, რომ სისტემაში დარჩე და შენ მიერ გაგზავნილი ფორმები დაცული იყოს. ეს არ არის სარეკლამო ქუქი-ფაილები და ისინი სხვა საიტებზე არ მოგყვება.",
+            ],
+          },
+          {
+            heading: "ვიზიტების სტატისტიკა",
+            status: "decided",
+            body: [
+              "ვიზიტებს ვითვლით Google Analytics 4-ით: რომელი გვერდები იხსნება და როდის ხდება ჯავშანი, გადახდა, კადრის გადაღება ან სეანსის დასრულება. ის საკუთარ ქუქი-ფაილებს იყენებს და არ იღებს შენს სახელს, ელფოსტას ან გადახდის მონაცემებს. სარეკლამო ფუნქციები გამორთულია.",
             ],
           },
           { heading: `რა მონაცემებს აგროვებს ${brand.ka.nominative}`, status: "pending" },

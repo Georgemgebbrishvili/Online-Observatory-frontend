@@ -9,6 +9,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { checkoutTarget } from "@/features/booking/checkout";
+import { track } from "@/lib/analytics/track";
 import {
   ApiRequestError,
   apiRequest,
@@ -146,6 +147,10 @@ export function ReserveForm({
         headers: { "Idempotency-Key": key },
         body: { observatoryId, targetId, slotStartAt, durationMinutes, locale },
         schema: zCreateBookingResponse,
+      });
+      track({
+        name: "booking_reserved",
+        params: { value: booking.priceMinor / 100, currency: "GEL", minutes: booking.durationMinutes },
       });
       const bookingPage = `/${locale}/app/bookings/${booking.id}`;
       const checkout = paymentIntent?.redirectUrl

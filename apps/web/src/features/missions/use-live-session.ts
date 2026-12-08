@@ -16,6 +16,7 @@ import {
 } from "react";
 
 import type { Locale } from "@/i18n/config";
+import { track } from "@/lib/analytics/track";
 import {
   ApiRequestError,
   apiRequest,
@@ -248,6 +249,17 @@ export function useLiveSession({
           message.type === "MISSION_SESSION_ENDED"
         )
           refresh.current();
+        if (message.type === "MISSION_CAPTURE_READY")
+          track({ name: "capture", params: { mission_id: message.missionId } });
+        if (message.type === "MISSION_SESSION_ENDED")
+          track({
+            name: "session_end",
+            params: {
+              mission_id: message.missionId,
+              state: message.state,
+              captures: message.captureIds.length,
+            },
+          });
         dispatch({ type: "message", message });
       };
       current.onclose = () => {

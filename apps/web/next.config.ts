@@ -10,6 +10,16 @@ import {
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
+/** GA4 (contract 422412-B, part 7): Google's hosts join the policy only when an id is built in. */
+const analytics = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+  ? {
+      script: " https://www.googletagmanager.com",
+      connect:
+        " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      img: " https://*.google-analytics.com https://www.googletagmanager.com",
+    }
+  : { script: "", connect: "", img: "" };
+
 /**
  * The previous policy set only base-uri, frame-ancestors and object-src. With no
  * default-src to fall back on, scripts, forms and external loads were unrestricted,
@@ -26,12 +36,12 @@ const isDevelopment = process.env.NODE_ENV === "development";
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}${analytics.script}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${storageOrigin ? ` ${storageOrigin}` : ""}`,
+  `img-src 'self' data: blob:${storageOrigin ? ` ${storageOrigin}` : ""}${analytics.img}`,
   "font-src 'self'",
   // ADR-016 §4: the API is same-origin at /api, so nothing else needs reaching.
-  "connect-src 'self'",
+  `connect-src 'self'${analytics.connect}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

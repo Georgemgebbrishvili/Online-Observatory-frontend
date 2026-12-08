@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { BookingDetail } from "@/components/booking/booking-detail";
 import { PaymentNotice } from "@/components/payment/payment-notice";
+import { TrackPayment } from "@/components/payment/track-payment";
 import { bookingTitle } from "@/components/booking/booking-list";
 import { StatePanel } from "@/components/ui/state-panel";
 import { readBooking } from "@/features/booking/bookings";
@@ -58,12 +59,19 @@ export default async function BookingPage({ params, searchParams }: BookingPageP
     );
   }
 
+  const query = await searchParams;
+  const { booking } = result.entry;
   return (
     <>
-      <PaymentNotice
-        locale={locale}
-        query={await searchParams}
-        retryHref={`/${locale}/app/book`}
+      <PaymentNotice locale={locale} query={query} retryHref={`/${locale}/app/book`} />
+      <TrackPayment
+        category="booking"
+        id={booking.id}
+        paid={booking.status === "CONFIRMED"}
+        priceMinor={booking.priceMinor}
+        createdAt={booking.createdAt}
+        payment={typeof query.payment === "string" ? query.payment : undefined}
+        code={typeof query.code === "string" ? query.code : undefined}
       />
       <BookingDetail entry={result.entry} locale={locale} now={readClock()} />
     </>

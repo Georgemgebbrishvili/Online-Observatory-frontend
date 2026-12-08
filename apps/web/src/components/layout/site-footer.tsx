@@ -1,10 +1,12 @@
 import Link from "next/link";
 
 import { BrandLockup } from "@/components/brand/brand-lockup";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import type { Locale } from "@/i18n/config";
 import { legalPaths } from "@/i18n/resources/legal";
 import type { Dictionary } from "@/i18n/types";
+import { organizationJsonLd } from "@/lib/seo";
 
 type SiteFooterProps = {
   footer: Dictionary["footer"];
@@ -22,6 +24,7 @@ export function SiteFooter({ footer, locale, path = "" }: SiteFooterProps) {
 
   return (
     <footer className="site-footer">
+      <JsonLd data={organizationJsonLd()} />
       <Container className="footer-grid">
         <div className="footer-brand">
           <BrandLockup

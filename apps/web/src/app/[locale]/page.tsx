@@ -45,12 +45,7 @@ export default async function HomePage({ params }: HomePageProps) {
             url: new URL(`/${locale}`, siteUrl).toString(),
             inLanguage: locale === "ka" ? "ka-GE" : "en-US",
             description: dictionary.metadata.description,
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: brand.en.siteName,
-            url: siteUrl.origin,
+            publisher: { "@id": `${siteUrl.origin}/#organization` },
           },
         ]}
       />
