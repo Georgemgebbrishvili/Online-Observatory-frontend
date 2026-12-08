@@ -110,6 +110,7 @@ export const profileCopy: Record<"en" | "ka", ProfileCopy> = {
         OBSERVER_SEAT: "You have a seat on a session that hasn't ended. Wait for it to end.",
         SUBSCRIPTION: "Your subscription is still running. Cancel it first.",
         GIFT_VOUCHER: "A gift voucher you bought is unused or unpaid. Contact us.",
+        STAR_NAME: "A star you are naming is unpaid or being checked. Contact us.",
         NETWORK_NODE: "You own a telescope on the network. Contact us to close it.",
         OPERATOR: "An operator account is closed by another operator.",
       },
@@ -178,6 +179,7 @@ export const profileCopy: Record<"en" | "ka", ProfileCopy> = {
         SUBSCRIPTION: "შენი გამოწერა ჯერ მოქმედებს. ჯერ ის გააუქმე.",
         GIFT_VOUCHER:
           "შენი ნაყიდი სასაჩუქრე ვაუჩერი გამოუყენებელი ან გადაუხდელია. დაგვიკავშირდი.",
+        STAR_NAME: "ვარსკვლავის სახელი გადაუხდელია ან მოწმდება. დაგვიკავშირდი.",
         NETWORK_NODE: "ქსელში შენი ტელესკოპია. გასათიშად დაგვიკავშირდი.",
         OPERATOR: "ოპერატორის ანგარიშს სხვა ოპერატორი შლის.",
       },
