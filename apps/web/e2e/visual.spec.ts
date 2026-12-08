@@ -66,6 +66,8 @@ function masks(page: Page) {
     page.locator(".oh-tgcard .oh-best"),
     page.locator(".oh-row__meta"),
     page.locator(".oh-apcard .oh-kv"),
+    // The picked target's altitude, RA and Dec, worked out for the moment it is drawn.
+    page.locator(".oh-kvline"),
     // The booking board's nights are the server's next seven days; the session's rows
     // and the phone's bar carry the chosen one.
     page.locator(".board-nights"),
