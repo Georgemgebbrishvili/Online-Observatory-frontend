@@ -3,6 +3,7 @@ import type {
   LoyaltyScheme,
   ObservatoryHorizon,
   ObservatoryUptime,
+  StarName,
   TonightSession,
 } from "@darkview/contracts";
 import type { Metadata } from "next";
@@ -23,6 +24,7 @@ import "@/styles/cards.css";
 import "@/styles/status.css";
 import "@/styles/tonight.css";
 import "@/styles/gift.css";
+import "@/styles/stars.css";
 import "@/styles/loyalty.css";
 import { notFound } from "next/navigation";
 
@@ -62,6 +64,7 @@ import { MemberCard, TierLadder } from "@/components/loyalty/club-page";
 import { TargetGuide } from "@/components/room/target-guide";
 import { GiftFormView } from "@/components/gift/gift-form";
 import { GiftTicket } from "@/components/gift/gift-ticket";
+import { StarCertificate } from "@/components/stars/star-certificate";
 import { tonightCopy } from "@/i18n/resources/tonight";
 import { WatchView, type WatchPhase } from "@/components/room/mission-watch";
 import { roomSharingCopy } from "@/i18n/resources/room-sharing";
@@ -239,6 +242,26 @@ export async function generateMetadata({
 }
 
 /** ADR-067: a paid gift, as its buyer reads it. The code is a specimen, not a real one. */
+const starSpecimen = {
+  id: "71000000-0000-4000-8000-000000000001",
+  status: "REGISTERED",
+  starCode: "AST-LYR-0007",
+  hip: 91262,
+  constellation: "Lyr",
+  ra: 279.2347,
+  dec: 38.7837,
+  mag: 6.9,
+  coords: "18h 36m 56.3s / +38° 47.0'",
+  starName: "Nino's Star",
+  dedicatedTo: "Nino",
+  message: "For the clearest night of the year.",
+  occasionDate: "2026-09-21",
+  priceMinor: 4900,
+  currency: "GEL",
+  registeredAt: "2026-09-21T20:00:00.000Z",
+  createdAt: "2026-09-21T19:58:00.000Z",
+} as const satisfies StarName;
+
 const giftSpecimen = {
   id: "70000000-0000-4000-8000-000000000001",
   status: "ACTIVE" as const,
@@ -998,6 +1021,12 @@ export default async function DesignSystemPage({ params }: DesignSystemPageProps
             <div className="gift-showcase">
               <GiftTicket locale={locale} />
             </div>
+            {/* ADR-114: a named star's certificate, with a dedication and without. */}
+            <StarCertificate locale={locale} star={starSpecimen} />
+            <StarCertificate
+              locale={locale}
+              star={{ ...starSpecimen, dedicatedTo: null, message: null, occasionDate: null }}
+            />
           </div>
           <h3 className="ds-subheading">{copy.cards.tonight}</h3>
           <div className="ds-tonight-specimens">

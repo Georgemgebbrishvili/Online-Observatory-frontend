@@ -31,6 +31,7 @@ export const SECTIONS = [
   "reset-password",
   "sign-in",
   "sky",
+  "stars",
   "status",
   "terms",
   "tonight",

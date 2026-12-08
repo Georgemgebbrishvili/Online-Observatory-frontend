@@ -55,3 +55,11 @@ The constellation figures follow the IAU's.
 The 110 Messier objects, from d3-celestial's `data/messier.json` (BSD 3-Clause, Olaf Frohn;
 the notice above covers it): number, NGC designation, common name, kind, magnitude, size
 and J2000 position.
+
+## star-pool.json
+
+The name-a-star pool shared with astroman.ge's Star Registry: Hipparcos stars (ESA 1997,
+The Hipparcos and Tycho Catalogues, ESA SP-1200; CDS catalogue I/239), grouped by IAU
+constellation in the registry's order, so a star's code `AST-<CON>-<NNNN>` is its
+constellation and its place in that run. Columnar, with deltas for HIP number, RA and Dec
+(1e-4 degrees), V magnitude and B−V in hundredths (-99 when unknown).

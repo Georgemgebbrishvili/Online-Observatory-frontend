@@ -1,0 +1,264 @@
+/* ADR-114: Name a star. The sky and the picker, the buyer's stars, and the certificate. */
+.stars-page {
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.stars-intro {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-8);
+}
+
+.stars-intro .kicker {
+  margin: 0;
+}
+
+.stars-lede {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-lg);
+}
+
+.stars-list-facts {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  color: var(--color-text-secondary);
+}
+
+.stars-picker {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (--lg) {
+  .stars-picker {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: start;
+  }
+}
+
+.stars-stage {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.stars-sky {
+  display: block;
+  width: 100%;
+  height: min(70svh, 40rem);
+  min-height: 20rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--color-night-deep);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.stars-hint,
+.stars-note,
+.stars-iau {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-caption);
+}
+
+.stars-iau {
+  margin-block: var(--space-6);
+  max-width: 70ch;
+}
+
+.stars-side,
+.stars-controls,
+.stars-form,
+.stars-search {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.stars-field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--font-size-label);
+}
+
+.stars-field > span {
+  color: var(--color-text-secondary);
+}
+
+.stars-field small {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-caption);
+}
+
+.stars-chosen {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stars-facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.stars-facts div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.stars-facts dt {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-caption);
+}
+
+.stars-facts dd {
+  margin: 0;
+}
+
+.stars-price {
+  font-family: var(--font-headline);
+  font-size: var(--font-size-h2);
+}
+
+.stars-mine {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stars-mine h2 {
+  margin: 0;
+}
+
+.stars-rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stars-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-line);
+}
+
+.stars-status {
+  color: var(--color-text-secondary);
+}
+
+/* The certificate on cream stock. */
+.stars-detail {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+}
+
+.stars-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.stars-certificate {
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, 44rem);
+  padding: var(--space-10) var(--space-8);
+  border-radius: var(--radius-panel);
+  background: var(--color-paper);
+  color: var(--color-on-paper);
+  text-align: center;
+}
+
+.stars-certificate p {
+  margin: 0;
+}
+
+.stars-certificate-kicker {
+  color: var(--color-on-paper-2);
+  font-size: var(--font-size-kicker);
+}
+
+.stars-certificate-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--font-size-section);
+  line-height: var(--leading-display);
+  overflow-wrap: anywhere;
+}
+
+.stars-certificate-for {
+  font-size: var(--font-size-body-lg);
+}
+
+.stars-certificate-message {
+  color: var(--color-on-paper-2);
+  font-style: italic;
+}
+
+.stars-certificate-facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--color-paper-rule);
+}
+
+@media (--sm) {
+  .stars-certificate-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stars-certificate-facts dt {
+  color: var(--color-on-paper-2);
+  font-size: var(--font-size-caption);
+}
+
+.stars-certificate-facts dd {
+  margin: 0;
+}
+
+.stars-certificate-date,
+.stars-certificate-foot {
+  font-size: var(--font-size-caption);
+}
+
+.stars-certificate-foot {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-on-paper-2);
+}
+
+.stars-certificate-brand {
+  color: var(--color-on-paper);
+  font-family: var(--font-headline);
+  font-size: var(--font-size-body-lg);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .stars-certificate,
+  .stars-certificate * {
+    visibility: visible;
+  }
+
+  .stars-certificate {
+    position: absolute;
+    inset: 0 0 auto;
+    margin-inline: auto;
+  }
+}

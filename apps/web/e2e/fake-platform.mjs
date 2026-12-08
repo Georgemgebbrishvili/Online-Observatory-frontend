@@ -63,6 +63,10 @@ import {
   zPasswordResetRequest,
   zPurchaseObserverPackResponse,
   zPurchaseGiftVoucherBody,
+  zPurchaseStarNameBody,
+  zPurchaseStarNameResponse,
+  zListMyStarNamesResponse,
+  zListTakenStarsResponse,
   zJoinWaitlistBody,
   zJoinWaitlistResponse,
   zListMyWaitlistEntriesResponse,
@@ -776,6 +780,96 @@ async function purchaseGift(request, response) {
   );
 }
 
+// ADR-114: named stars on the shared registry. Two are taken (one the observer's, with
+// fixed dates for a stable certificate); AST-ORI-0003 is always refused as just taken,
+// and the cookie fake_stars=unconfigured makes the registry unreachable.
+const stars = [
+  {
+    id: "71000000-0000-4000-8000-000000000001",
+    buyerUserId: userId,
+    status: "REGISTERED",
+    starCode: "AST-LYR-0007",
+    hip: 91262,
+    constellation: "Lyr",
+    ra: 279.2347,
+    dec: 38.7837,
+    mag: 6.9,
+    coords: "18h 36m 56.3s / +38° 47.0'",
+    starName: "Nino's Star",
+    dedicatedTo: "Nino",
+    message: "For the clearest night of the year.",
+    occasionDate: "2026-09-21",
+    priceMinor: 4900,
+    currency: "GEL",
+    registeredAt: "2026-09-21T20:00:00.000Z",
+    createdAt: "2026-09-21T19:58:00.000Z",
+  },
+];
+const takenElsewhere = [{ starCode: "AST-ORI-0002", starName: "Tamari", registeredAt: "2026-11-18T10:00:00.000Z" }];
+
+function starView(star) {
+  const view = { ...star };
+  delete view.buyerUserId;
+  return view;
+}
+
+async function purchaseStar(request, response) {
+  const user = sessionUser(request);
+  if (!user) return error(response, 401, "UNAUTHENTICATED", "No session.");
+  if (cookiesOf(request).fake_stars === "unconfigured")
+    return error(response, 503, "STAR_REGISTRY_UNAVAILABLE", "The star registry cannot be reached.");
+  const body = zPurchaseStarNameBody.safeParse(await json(request));
+  if (!body.success) return error(response, 422, "VALIDATION_FAILED", "Malformed star name.");
+  const code = body.data.starCode;
+  if (
+    code === "AST-ORI-0003" ||
+    takenElsewhere.some((row) => row.starCode === code) ||
+    stars.some((row) => row.starCode === code && row.status !== "CANCELLED")
+  )
+    return error(response, 409, "STAR_TAKEN", "That star is taken.");
+  const paymentId = randomUUID();
+  const star = {
+    id: randomUUID(),
+    buyerUserId: user.id,
+    status: "PENDING_PAYMENT",
+    starCode: code,
+    hip: 1,
+    constellation: code.slice(4, 7).charAt(0) + code.slice(5, 7).toLowerCase(),
+    ra: 83.8221,
+    dec: -5.3911,
+    mag: 7.2,
+    coords: "05h 35m 17.3s / -05° 23.5'",
+    starName: body.data.starName,
+    dedicatedTo: body.data.dedicatedTo ?? null,
+    message: body.data.message ?? null,
+    occasionDate: body.data.occasionDate ?? null,
+    priceMinor: 4900,
+    currency: "GEL",
+    registeredAt: null,
+    createdAt: new Date().toISOString(),
+  };
+  stars.push(star);
+  payments.set(paymentId, {
+    session: cookiesOf(request)[sessionCookie],
+    starId: star.id,
+    locale: body.data.locale,
+  });
+  send(
+    response,
+    201,
+    zPurchaseStarNameResponse.parse({
+      starName: starView(star),
+      paymentIntent: {
+        paymentId,
+        provider: "SANDBOX",
+        status: "PENDING",
+        redirectUrl: `${appOrigin}/api/payments/${paymentId}/sandbox-checkout`,
+        expiresAt: null,
+      },
+    }),
+  );
+}
+
 // ADR-084: the Loyalty Club, as the platform keeps it (DV-090..096). One account per
 // user, made on first read with the welcome bonus; the observer's is seeded so the club
 // page has a tier, progress and history to show.
@@ -1155,6 +1249,15 @@ async function sandboxCheckout(request, response, paymentId) {
   const result = new URLSearchParams(raw).get("result");
   if (result !== "PAID" && result !== "DECLINED")
     return error(response, 422, "VALIDATION_FAILED", "Pay or decline.");
+  if (payment.starId) {
+    const star = stars.find((row) => row.id === payment.starId);
+    if (star.status === "PENDING_PAYMENT") {
+      star.status = result === "PAID" ? "REGISTERED" : "CANCELLED";
+      if (result === "PAID") star.registeredAt = new Date().toISOString();
+    }
+    response.writeHead(303, { location: `${appOrigin}/${payment.locale}/stars/${payment.starId}` });
+    return response.end();
+  }
   if (payment.giftId) {
     const gift = gifts.find((row) => row.id === payment.giftId);
     if (gift.status === "PENDING_PAYMENT") {
@@ -1935,6 +2038,27 @@ const routes = {
     const entry = { ...row };
     delete entry.userId;
     send(response, 201, zJoinWaitlistResponse.parse(entry));
+  },
+  "POST /stars": purchaseStar,
+  "GET /stars": (request, response) => {
+    const user = sessionUser(request);
+    if (!user) return error(response, 401, "UNAUTHENTICATED", "No session.");
+    const items = stars
+      .filter((star) => star.buyerUserId === user.id)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map(starView);
+    send(response, 200, zListMyStarNamesResponse.parse({ items }));
+  },
+  "GET /stars/taken": (request, response) => {
+    if (cookiesOf(request).fake_stars === "unconfigured")
+      return error(response, 503, "STAR_REGISTRY_UNAVAILABLE", "The star registry cannot be reached.");
+    const items = [
+      ...takenElsewhere,
+      ...stars
+        .filter((star) => star.status === "REGISTERED")
+        .map((star) => ({ starCode: star.starCode, starName: star.starName, registeredAt: star.registeredAt })),
+    ];
+    send(response, 200, zListTakenStarsResponse.parse({ items }));
   },
   "POST /vouchers": purchaseGift,
   "GET /vouchers": (request, response) => {

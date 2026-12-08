@@ -119,6 +119,7 @@ export type FooterDictionary = {
   terms: string;
   refunds: string;
   gift: string;
+  stars: string;
   vote: string;
   cards: string;
 };

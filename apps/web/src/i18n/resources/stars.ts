@@ -1,0 +1,176 @@
+import { brand } from "@/brand";
+
+/** ADR-114: Name a star -- the sky, the order, the buyer's stars and the certificate. */
+export const starsCopy = {
+  en: {
+    metadataTitle: `Name a star · ${brand.en.name}`,
+    metadataDescription:
+      "Choose a real star in the sky over Tbilisi, give it a name, and keep its certificate.",
+    title: "Name a star",
+    lede: "Choose a real star, give it a name, and keep the certificate with its place in the sky.",
+    facts: {
+      price: (price: string) => `${price} a star`,
+      bright: "Brighter stars, the ones you can see by eye, are 10 ₾ more.",
+      shared:
+        "One registry with astroman.ge: a star named here is taken there too, and never sold twice.",
+      iau: "A gift and a keepsake. The International Astronomical Union does not recognise names sold by anyone, us included.",
+    },
+    sky: {
+      label: (constellation: string) =>
+        `The stars of ${constellation}. Gold rings mark named stars.`,
+      constellation: "Constellation",
+      list: "Free stars, brightest first",
+      random: "Any free star",
+      search: "Find a star by its code",
+      searchHint: "Like AST-ORI-0142",
+      notFound: "No star has that code.",
+      loading: "Loading the sky…",
+      failed: "The sky could not be loaded. Reload the page.",
+      takenUnknown: "Named stars could not be read just now; the order still checks.",
+      hint: "Drag to move, scroll or pinch to zoom, tap a star.",
+    },
+    star: {
+      none: "Choose a star in the sky or from the list.",
+      code: "Code",
+      constellation: "Constellation",
+      magnitude: "Brightness",
+      magnitudeValue: (mag: number) => `magnitude ${mag.toFixed(2)}`,
+      eye: "visible to the eye on a dark night",
+      coords: "Position (J2000)",
+      taken: "Already named",
+      takenAs: (name: string) => `Named “${name}”.`,
+      price: "Price",
+    },
+    form: {
+      legend: "The name",
+      name: "Star name",
+      nameHint: "Up to 80 characters, printed on the certificate.",
+      dedicated: "Dedicated to (optional)",
+      message: "A message (optional)",
+      messageHint: "Up to 400 characters.",
+      date: "A date to remember (optional)",
+      buy: "Continue to payment",
+      buying: "Holding the star…",
+      redirecting: "Opening the payment page…",
+      signIn: "Sign in to name this star",
+    },
+    refused: {
+      taken: "Someone has just taken that star. Choose another.",
+      notConfigured: "Stars cannot be named here just now. Try again later.",
+      invalid: "Check the name and the message, then try again.",
+      failed: "That did not go through. Nothing was charged. Try again.",
+    },
+    mine: "Your stars",
+    none: "You have not named a star yet.",
+    unreachable: "Your stars could not be read just now.",
+    open: "Open",
+    status: {
+      PENDING_PAYMENT: "Not paid",
+      REGISTERED: "Named",
+      CANCELLED: "Payment declined",
+      NEEDS_ATTENTION: "Being checked",
+    } as Record<string, string>,
+    certificate: {
+      metadataTitle: `Your star · ${brand.en.name}`,
+      kicker: "Certificate of a named star",
+      namedOn: (date: string) => `Named on ${date}`,
+      dedicated: (name: string) => `For ${name}`,
+      print: "Print the certificate",
+      back: "All your stars",
+      notFound: "This star is not one of yours.",
+      pending:
+        "Not paid yet, so the star is only held. Name it again from the star page.",
+      cancelled: "Payment declined, so the star was not named. Nothing was charged.",
+      attention:
+        "Paid, and the registry is being checked. We will email you once the name is entered, or refund you.",
+      iau: "Recorded in the Astroman Star Registry. The IAU does not recognise commercially named stars.",
+    },
+  },
+  ka: {
+    metadataTitle: `დაარქვი სახელი ვარსკვლავს · ${brand.ka.nominative}`,
+    metadataDescription:
+      "აირჩიე ნამდვილი ვარსკვლავი თბილისის ცაზე, დაარქვი სახელი და შეინახე მისი სერტიფიკატი.",
+    title: "დაარქვი სახელი ვარსკვლავს",
+    lede: "აირჩიე ვარსკვლავი, დაარქვი სახელი და მიიღე სერტიფიკატი მისი ადგილით ცაზე.",
+    facts: {
+      price: (price: string) => `${price} ერთი ვარსკვლავი`,
+      bright: "უფრო კაშკაშა ვარსკვლავები, რომლებიც თვალით ჩანს, 10 ₾-ით ძვირია.",
+      shared:
+        "ერთი რეესტრი astroman.ge-სთან: აქ დარქმეული ვარსკვლავი იქაც დაკავებულია და ორჯერ არ იყიდება.",
+      iau: "ეს საჩუქარი და სამახსოვროა. საერთაშორისო ასტრონომიული კავშირი გაყიდულ სახელებს არ აღიარებს, მათ შორის ჩვენსაც.",
+    },
+    sky: {
+      label: (constellation: string) =>
+        `თანავარსკვლავედი ${constellation}. ოქროსფერი რგოლი — დაკავებული ვარსკვლავი.`,
+      constellation: "თანავარსკვლავედი",
+      list: "თავისუფალი ვარსკვლავები, კაშკაშებიდან",
+      random: "ნებისმიერი თავისუფალი",
+      search: "მოძებნე კოდით",
+      searchHint: "მაგალითად AST-ORI-0142",
+      notFound: "ასეთი კოდით ვარსკვლავი არ არის.",
+      loading: "ცა იტვირთება…",
+      failed: "ცა ვერ ჩაიტვირთა. განაახლე გვერდი.",
+      takenUnknown:
+        "დაკავებული ვარსკვლავები ახლა ვერ წავიკითხეთ; შეკვეთისას მაინც შემოწმდება.",
+      hint: "გადაათრიე, გაადიდე და შეეხე ვარსკვლავს.",
+    },
+    star: {
+      none: "აირჩიე ვარსკვლავი ცაზე ან სიიდან.",
+      code: "კოდი",
+      constellation: "თანავარსკვლავედი",
+      magnitude: "სიკაშკაშე",
+      magnitudeValue: (mag: number) => `ვარსკვლავიერი სიდიდე ${mag.toFixed(2)}`,
+      eye: "ბნელ ღამეს თვალით ჩანს",
+      coords: "მდებარეობა (J2000)",
+      taken: "დაკავებულია",
+      takenAs: (name: string) => `სახელი: „${name}“.`,
+      price: "ფასი",
+    },
+    form: {
+      legend: "სახელი",
+      name: "ვარსკვლავის სახელი",
+      nameHint: "80 სიმბოლომდე, დაიბეჭდება სერტიფიკატზე.",
+      dedicated: "ვის ეძღვნება (არასავალდებულო)",
+      message: "მესიჯი (არასავალდებულო)",
+      messageHint: "400 სიმბოლომდე.",
+      date: "დასამახსოვრებელი თარიღი (არასავალდებულო)",
+      buy: "გადახდაზე გადასვლა",
+      buying: "ვარსკვლავს ვინახავთ…",
+      redirecting: "გადახდის გვერდი იხსნება…",
+      signIn: "შედი, რომ ამ ვარსკვლავს სახელი დაარქვა",
+    },
+    refused: {
+      taken: "ეს ვარსკვლავი ახლახან დაიკავეს. აირჩიე სხვა.",
+      notConfigured: "ახლა ვარსკვლავებს სახელს ვერ დავარქმევთ. სცადე მოგვიანებით.",
+      invalid: "შეამოწმე სახელი და მესიჯი და სცადე თავიდან.",
+      failed: "ვერ შესრულდა. თანხა არ ჩამოგეჭრა. სცადე თავიდან.",
+    },
+    mine: "შენი ვარსკვლავები",
+    none: "ჯერ არცერთ ვარსკვლავს არ დაარქვი სახელი.",
+    unreachable: "შენი ვარსკვლავები ახლა ვერ წავიკითხეთ.",
+    open: "გახსნა",
+    status: {
+      PENDING_PAYMENT: "გადაუხდელი",
+      REGISTERED: "სახელდარქმეული",
+      CANCELLED: "გადახდა უარყოფილია",
+      NEEDS_ATTENTION: "მოწმდება",
+    } as Record<string, string>,
+    certificate: {
+      metadataTitle: `შენი ვარსკვლავი · ${brand.ka.nominative}`,
+      kicker: "სახელდარქმეული ვარსკვლავის სერტიფიკატი",
+      namedOn: (date: string) => `სახელი დაერქვა ${date}`,
+      dedicated: (name: string) => `ეძღვნება: ${name}`,
+      print: "სერტიფიკატის დაბეჭდვა",
+      back: "ყველა შენი ვარსკვლავი",
+      notFound: "ეს ვარსკვლავი შენი არ არის.",
+      pending:
+        "ჯერ გადაუხდელია, ამიტომ ვარსკვლავი მხოლოდ შენახულია. დაარქვი სახელი თავიდან.",
+      cancelled: "გადახდა უარყოფილია, ამიტომ სახელი არ დარქმეულა. თანხა არ ჩამოგეჭრა.",
+      attention:
+        "გადახდილია, რეესტრი მოწმდება. მოგწერთ, როცა სახელი ჩაიწერება, ან თანხას დაგიბრუნებთ.",
+      iau: "ჩაწერილია Astroman-ის ვარსკვლავთა რეესტრში. საერთაშორისო ასტრონომიული კავშირი კომერციულად დარქმეულ სახელებს არ აღიარებს.",
+    },
+  },
+};
+
+export type StarsCopy = (typeof starsCopy)["en"];

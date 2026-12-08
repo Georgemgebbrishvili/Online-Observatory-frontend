@@ -215,6 +215,7 @@ const dictionary = {
     terms: "Terms",
     refunds: "Refunds",
     gift: "Gift a night",
+    stars: "Name a star",
     vote: "Weekly vote",
     cards: "Weekly cards",
   },
