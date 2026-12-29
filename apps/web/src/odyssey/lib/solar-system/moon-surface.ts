@@ -58,6 +58,7 @@ import { makeInteractions, type InteractionContext, type InteractionPrompt } fro
 import { makeSinkhole, makeFall, SINKHOLE, HATCH, HINT_RANGE } from '@/odyssey/lib/solar-system/moon-sinkhole';
 import { makeBackrooms, type BackroomsHandle, type BackroomsTelemetry } from '@/odyssey/lib/solar-system/backrooms-scene';
 import { makeBackroomsAudio } from '@/odyssey/lib/solar-system/backrooms-audio';
+import { hushScore } from '@/odyssey/lib/solar-system/score';
 import { loadBackrooms, recordEntry, recordEscape } from '@/odyssey/lib/solar-system/backrooms-save';
 import { MOON_G } from '@/odyssey/lib/solar-system/moon-fx';
 import { makeBuildMode, type BuildHandle } from '@/odyssey/lib/solar-system/build-mode';
@@ -881,6 +882,7 @@ export async function makeMoonSurface(mount: HTMLElement, opts: SurfaceOptions =
     bt.phase = 'fall';
   };
   const enterBackrooms = () => {
+    hushScore(true);
     fall.reset();
     const entry = recordEntry();
     cosmonaut.group.rotation.set(0, cosmonaut.yaw, 0);
@@ -910,6 +912,7 @@ export async function makeMoonSurface(mount: HTMLElement, opts: SurfaceOptions =
     const old = br;
     if (!old) return;
     br = null;
+    hushScore(false);
     brReady = false;
     brCrowd?.dispose();
     brCrowd = null;

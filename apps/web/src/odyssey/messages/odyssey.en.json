@@ -1850,8 +1850,6 @@
           "won": "Every key is gone. Jupiter is quiet"
         },
         "keysLeft": "{n, plural, one {# key left} other {# keys left}}",
-        "music": "Jupiter's music on YouTube",
-        "musicOff": "Close the video and its music",
         "zap": "Zapper"
       },
       "saturn": {

@@ -23,6 +23,7 @@ import { QA_HOOKS } from '@/odyssey/game/qa';
 import { retryImport } from '@/odyssey/game/retry-import';
 import { requestStill } from '@/odyssey/game/frame-tap';
 import { currentLivery, onLiveryChange } from '@/odyssey/game/livery';
+import { makeScore, trackFor, type Score } from '@/odyssey/lib/solar-system/score';
 
 /** The handover's picture of the scene left behind, set into the veil. */
 function StillFrame({ canvas }: { canvas: HTMLCanvasElement }) {
@@ -115,6 +116,12 @@ export function GameWorld({ scene, state, mode, room, epoch, onTurn }: GameWorld
   useEffect(() => {
     if (QA_HOOKS && state === 'playing' && new URLSearchParams(window.location.search).has('iss')) setAboard(true);
   }, [state]);
+  // The music for where the player is; it carries on through the loads between.
+  const score = useRef<Score | null>(null);
+  useEffect(() => () => { score.current?.dispose(); score.current = null; }, []);
+  useEffect(() => {
+    if (state === 'playing') (score.current ??= makeScore()).play(trackFor(scene, aboard));
+  }, [state, scene, aboard]);
   const [landscape, setLandscape] = useState(false);
   const [zoomTo, setZoomTo] = useState<number | null>(null);
   const [orbitReady, setOrbitReady] = useState(false);

@@ -34,3 +34,11 @@ it is not copied into the repository: it plays in YouTube's own player (`youtube
 sight, on Jupiter only, following the game's sound and pause, and it can be closed. This narrows
 decision 3: `/explorer/play` alone may frame that one host; the first edition and every other page
 may not. Nothing is requested from YouTube until the player has landed on Jupiter.
+
+## Amendment, 2026-12-29: the game's own music, and no video
+
+The maintainer did not want the video shown on Jupiter. YouTube's player may not be hidden, so it is
+gone, and the page's permission to frame YouTube with it. The game now has music of its own, written
+and synthesised for it (`scripts/make-score.py` in the game's repository; nothing sampled, nothing to
+license): a piece each for the flight, the airless worlds, Mars and Venus, the giants and Earth, and a
+short theme that plays once on arrival at Jupiter. It follows the game's one sound setting.

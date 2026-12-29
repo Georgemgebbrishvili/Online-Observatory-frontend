@@ -17,7 +17,6 @@ import { currentQuality } from '@/odyssey/game/quality';
 import type { SkyTarget } from '@/odyssey/lib/solar-system/world-earth-tonight';
 import { TelescopeEyepiece } from './TelescopeEyepiece';
 import { BuildHud } from './BuildHud';
-import { JupiterVideo } from './JupiterVideo';
 import { HEARTS } from '@/odyssey/lib/solar-system/jupiter-keys-brain';
 import { GemHud, type GemHudHandle } from './GemHud';
 import { GameStick, tapKey } from './GameStick';
@@ -112,7 +111,6 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
   /** The glass the touch layout is laid onto (game/hud-layout). */
   const keysRef = useRef<HTMLDivElement>(null);
   const keysTextRef = useRef<HTMLSpanElement>(null);
-  const [down, setDown] = useState(false);
   const hudRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<WorldSurfaceHandle | null>(null);
   const landAltRef = useRef<HTMLSpanElement>(null);
@@ -301,7 +299,6 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
         root.dataset.indoors = String(tel.indoors);
         root.dataset.driving = String(tel.driving);
 
-        if (world === 'jupiter') setDown(tel.phase === 'touchdown' || tel.phase === 'surface');
         if (tel.ascended) { tel.ascended = false; onReturnRef.current(); return; }
         // Story mode hears what this world is doing (game/story.ts; nothing in the other modes).
         story.observe({ world, landed: tel.phase === 'touchdown' || tel.phase === 'surface', outside: tel.phase === 'surface', readout: tel.readout, altitude: tel.altitude, distance: tel.distanceM });
@@ -780,7 +777,6 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
             <i className="moon-hud__bossbar" aria-hidden />
           </div>
         )}
-        {world === 'jupiter' && down && <JupiterVideo paused={!!paused || !!standby} label={tw('music')} closeLabel={tw('musicOff')} />}
 
         {/* ── Top left: where this is, and how fast it is going past. ── */}
         <div className="moon-hud__topleft" data-hud-id="head">
