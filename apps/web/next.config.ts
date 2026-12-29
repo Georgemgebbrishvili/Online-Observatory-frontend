@@ -15,8 +15,8 @@ const analytics = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
   ? {
       script: " https://www.googletagmanager.com",
       connect:
-        " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-      img: " https://*.google-analytics.com https://www.googletagmanager.com",
+        " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com",
+      img: " https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com",
     }
   : { script: "", connect: "", img: "" };
 
@@ -79,6 +79,9 @@ const explorerGamePolicy = contentSecurityPolicy
   )
   .replace("connect-src 'self'", `connect-src 'self' blob:${gameRealtimeOrigin}`);
 
+/** ADR-115: on Jupiter the second edition plays a video in YouTube's own player, so its page alone may frame it. */
+const explorerPlayPolicy = `${explorerGamePolicy}; frame-src https://www.youtube-nocookie.com`;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The dev badge sits in the bottom-left corner, over the live room's phone dock.
@@ -109,8 +112,12 @@ const nextConfig: NextConfig = {
       },
       {
         // Listed after the site-wide entry, so this policy replaces it on the game's page.
-        source: "/:locale(en|ka)/explorer/:edition(play|classic)",
+        source: "/:locale(en|ka)/explorer/classic",
         headers: [{ key: "Content-Security-Policy", value: explorerGamePolicy }],
+      },
+      {
+        source: "/:locale(en|ka)/explorer/play",
+        headers: [{ key: "Content-Security-Policy", value: explorerPlayPolicy }],
       },
       {
         // The game's planets, models and Tbilisi terrain change only with a new release.

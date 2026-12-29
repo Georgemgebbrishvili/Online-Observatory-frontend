@@ -8,6 +8,7 @@ import { localizedMetadata } from "@/lib/seo";
 import { palette } from "@/styles/tokens";
 import "@/odyssey/styles/solar-system.css";
 import "@/odyssey/styles/suit-jet.css";
+import "@/odyssey/styles/jupiter-keys.css";
 import "@/odyssey/styles/landing.css";
 import "@/odyssey/styles/compact.css";
 import "@/odyssey/styles/play.css";

@@ -1,0 +1,87 @@
+/* Jupiter's keys: hearts, how many are left, the zapper's charge and the
+   Master Key's strength, under the compass; the kiss on the glass; the
+   music's player. */
+.moon-hud__keyfight {
+  position: absolute;
+  top: calc(var(--edge-top) + 112px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--hud-ink);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.moon-hud__keyfight[hidden] { display: none; }
+.moon-hud__hearts { display: flex; gap: 3px; color: #ff4d6d; }
+.moon-hud__hearts svg { fill: currentColor; }
+.moon-hud__keyfight[data-hearts='4'] svg:nth-child(n + 5),
+.moon-hud__keyfight[data-hearts='3'] svg:nth-child(n + 4),
+.moon-hud__keyfight[data-hearts='2'] svg:nth-child(n + 3),
+.moon-hud__keyfight[data-hearts='1'] svg:nth-child(n + 2) { fill: none; opacity: 0.5; }
+.moon-hud__zapbar, .moon-hud__bossbar { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.moon-hud__zapbar::after, .moon-hud__bossbar::after { content: ''; display: block; height: 100%; transform-origin: left; }
+.moon-hud__zapbar::after { background: #8ff0ff; transform: scaleX(var(--charge, 1)); }
+.moon-hud__keyfight[data-hot='true'] .moon-hud__zapbar::after { background: #ff8a5c; }
+.moon-hud__bossbar::after { background: #ff4d6d; transform: scaleX(var(--boss, 0)); }
+.moon-hud__keyfight:not([data-boss='true']) .moon-hud__bossbar { display: none; }
+
+.moon-hud__zap {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50% !important;
+  border-color: rgba(143, 240, 255, 0.7) !important;
+  color: #8ff0ff !important;
+}
+.moon-hud__zap:active { background: rgba(143, 240, 255, 0.24); }
+
+.moon-surface.is-kissed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(255, 45, 90, 0.6));
+  animation: jupiter-kiss 0.8s ease-out both;
+}
+@keyframes jupiter-kiss { from { opacity: 1; } to { opacity: 0; } }
+
+/* YouTube asks for a player of at least 200 × 200 in plain sight. */
+.jupiter-video {
+  position: absolute;
+  left: var(--edge-left, 16px);
+  bottom: calc(var(--edge-bottom) + 60px);
+  width: 300px;
+  height: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  pointer-events: auto;
+}
+.jupiter-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.jupiter-video .moon-hud__round { position: absolute; top: 6px; right: 6px; background: rgba(6, 14, 28, 0.85); }
+.moon-surface[data-immersive='true'] .moon-hud__keyfight { display: none; }
+.moon-surface:not([data-phase='surface']) :is(.moon-hud__zap, .moon-hud__keyfight),
+.moon-surface[data-indoors='true'] :is(.moon-hud__zap, .moon-hud__keyfight),
+.moon-surface[data-driving='true'] .moon-hud__zap { display: none; }
+
+/* A phone on its side: the player between the stick and the crew, the words to its right. */
+@media (max-height: 460px) {
+  .jupiter-video { left: calc(var(--edge-left, 16px) + 128px); top: calc(var(--edge-top) + 28px); bottom: auto; width: 200px; }
+  .moon-surface--jupiter .moon-hud__keyfight { left: calc(var(--edge-left, 16px) + 344px); transform: none; top: calc(var(--edge-top) + 46px); }
+  .moon-surface--jupiter .moon-hud__banner { left: calc(var(--edge-left, 16px) + 340px); top: calc(var(--edge-top) + 96px); width: min(260px, calc(100% - 500px)); transform: none; animation: none; }
+}
+/* Upright: the player top left, the count beside it, the words under both. */
+@media (max-width: 700px) and (min-height: 461px) {
+  .jupiter-video { top: calc(var(--edge-top) + 62px); bottom: auto; width: 200px; }
+  .moon-surface--jupiter .moon-hud__keyfight { left: auto; right: var(--edge-right); transform: none; top: calc(var(--edge-top) + 150px); grid-template-columns: auto; justify-items: end; }
+  .moon-surface--jupiter .moon-hud__keyfight > i { width: 100%; }
+  .moon-surface--jupiter .moon-hud__banner { top: calc(var(--edge-top) + 276px); }
+}

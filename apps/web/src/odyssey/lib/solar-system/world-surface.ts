@@ -47,6 +47,8 @@ import { makeGemChime } from '@/odyssey/lib/solar-system/gem-audio';
 import { GEM_INFO, type GemKind } from '@/odyssey/lib/solar-system/gem-layout';
 import { hasStation, holdOverDeck, landingPad, makeStation, type Station } from '@/odyssey/lib/solar-system/world-station';
 import { makeFlora } from '@/odyssey/lib/solar-system/world-flora';
+import { makeJupiterKeys, type JupiterKeys } from '@/odyssey/lib/solar-system/jupiter-keys';
+import type { KeysTelemetry } from '@/odyssey/lib/solar-system/jupiter-keys-brain';
 import { makeAliens, type AlienTelemetry } from '@/odyssey/lib/solar-system/world-aliens';
 import { WORLDS, type WorldId, type WorldProfile } from '@/odyssey/lib/solar-system/world-profiles';
 import type { EarthData } from '@/odyssey/lib/solar-system/world-earth-data';
@@ -102,6 +104,8 @@ export interface WorldInput {
   autoland?: boolean;
   /** Edge-triggered: back to the base (the ship on its pad), from wherever the crew have gone. Consumed. */
   goBase?: boolean;
+  /** Held: the wrist zapper. Jupiter only. */
+  zap?: boolean;
 }
 
 export interface WorldOptions {
@@ -165,6 +169,8 @@ export interface WorldTelemetry {
   bannerHold: number;
   /** Proxima b only. */
   aliens: AlienTelemetry | null;
+  /** Jupiter only: the keys, and how the crew are holding up. */
+  keys: KeysTelemetry | null;
   /** Earth only. */
   earth: EarthState | null;
   /** Coming in hot: the entry leg of the flight down from orbit. */
@@ -220,6 +226,8 @@ export interface WorldSurfaceHandle {
   forceInteract: (id: string, seconds?: number) => boolean;
   /** Development: the skiff, for tests to read. */
   skiff: Skiff;
+  /** Development: Jupiter's keys, for tests to read. */
+  keys: JupiterKeys | null;
   /** Development: where the ship stands. */
   landerAt: () => { x: number; z: number };
   /** Development: hold the camera at this offset from the crew (world metres), looking at them; null lets it go. */
@@ -530,9 +538,34 @@ export async function makeWorldSurface(mount: HTMLElement, world: WorldId, opts:
   const unsubSettings = onSettingsChange((s) => { baseFov = s.fov; cam.setBaseFov(s.fov); });
   cam.distance = earth ? EARTH_CHASE.distance : isMobile ? 5.6 : 5.2;
 
+  // ── Jupiter's keys: they want a kiss (jupiter-keys-brain). ──
+  const keys = world === 'jupiter' ? makeJupiterKeys({
+    lite,
+    onEvent: (e) => {
+      if (e.kind === 'wave') banner(`keys${e.wave}`);
+      else if (e.kind === 'waveDone' || e.kind === 'won') banner(e.kind);
+      else if (e.kind === 'kiss') {
+        cosmonaut.release(e.dx * 4.5, 2.4, e.dz * 4.5);
+        cam.shake(0.8);
+      } else if (e.kind === 'kissedOut') {
+        const home = egressPoint(lander.telemetry);
+        cosmonaut.position.set(home.x, floorAt(home.x, home.z), home.z);
+        cosmonaut.velocity.set(0, 0, 0);
+        cosmonaut.settle();
+        cam.snap();
+        banner('kissedOut');
+      }
+    },
+  }) : null;
+  let keysAway = false;
+  if (keys) { scene.add(keys.group); undo.push(() => keys.dispose()); }
+  const keyWho = { x: 0, y: 0, z: 0, vx: 0, vz: 0, safe: false };
+  const keyAim = { x: 0, y: 0, z: 0, dx: 0, dy: 0, dz: 1, help: window.matchMedia('(pointer: coarse)').matches ? 7 : 2 };
+
   const input: WorldInput = {
     moveX: 0, moveY: 0, jump: false, jet: false, run: false, sprint: false, walk: false, crouch: false, shoulderSwap: false, orbitDX: 0, orbitDY: 0, zoom: 0,
     interact: false, use: false, viewToggle: false, viewCycle: false, headlamp: false, throttle: 0,
+    ...(keys ? { zap: false } : null),
   };
   const telemetry: WorldTelemetry = {
     ready: false, phase: flight ? 'orbit' : 'descent', orbital: flight?.telemetry ?? null, ascended: false, exitReady: false, landing: lander.telemetry, grade: '', view: 'chase', headlamp: false, poiId: '',
@@ -540,6 +573,7 @@ export async function makeWorldSurface(mount: HTMLElement, world: WorldId, opts:
     evaSeconds: 0, distanceM: 0, crouched: false, stumbling: false, sliding: false, heading: 0,
     prompt: interactions.prompt, readout: '', readoutHold: 0, banner: '', bannerHold: 0,
     aliens: aliens ? aliens.telemetry : null,
+    keys: keys ? keys.telemetry : null,
     earth: earth ? earth.state : null,
     entry: false,
     gems: gems.count, gemsTotal: gems.total, gemPoints: gems.points, gemLast: '', gemPicks: 0, autoland: false, baseDistance: 0,
@@ -743,6 +777,7 @@ export async function makeWorldSurface(mount: HTMLElement, world: WorldId, opts:
   const frame = (dt: number) => {
     t += dt;
     if (visit.active) {
+      keysAway = true;
       visit.frame(dt, input);
       telemetry.prompt = visit.prompt;
       telemetry.hint = '';
@@ -1099,6 +1134,18 @@ export async function makeWorldSurface(mount: HTMLElement, world: WorldId, opts:
     flora?.update(dt, t);
     gems.update(dt, crew.x, crew.y, crew.z, lightPool, telemetry.phase === 'surface');
     if (aliens && telemetry.phase === 'surface') aliens.update(dt, t, crew.x, crew.z, lightPool);
+    if (keys && telemetry.phase === 'surface') {
+      if (keysAway) { keysAway = false; keys.grace(); }
+      const v = cosmonaut.velocity;
+      keyWho.x = crew.x; keyWho.y = crew.y; keyWho.z = crew.z; keyWho.vx = v.x; keyWho.vz = v.z;
+      keyWho.safe = skiff.aboard || build.telemetry.active;
+      camera.getWorldDirection(tmp);
+      keyAim.x = camera.position.x; keyAim.y = camera.position.y; keyAim.z = camera.position.z;
+      keyAim.dx = tmp.x; keyAim.dy = tmp.y; keyAim.dz = tmp.z;
+      const fire = !!input.zap && !keyWho.safe;
+      if (fire && cosmonaut.state.speed < 0.3) cosmonaut.yaw += wrap(cam.yaw + Math.PI - cosmonaut.yaw) * (1 - Math.exp(-dt * 12));
+      keys.update(dt, t, keyWho, keyAim, fire, lightPool);
+    }
     // High in flight, the shadows stay on the ground below rather than round the crew in mid-air.
     shadowFocus.copy(crew);
     if (telemetry.flying && telemetry.altitude > 6) shadowFocus.y -= telemetry.altitude - 6;
@@ -1130,6 +1177,7 @@ export async function makeWorldSurface(mount: HTMLElement, world: WorldId, opts:
     base?.dispose();
     flora?.dispose();
     aliens?.dispose();
+    keys?.dispose();
     skiff.dispose();
     kit.dispose();
     prints.dispose();
@@ -1144,7 +1192,7 @@ export async function makeWorldSurface(mount: HTMLElement, world: WorldId, opts:
   };
 
   const handle: WorldSurfaceHandle = {
-    input, telemetry, profile, build, visit, skiff,
+    input, telemetry, profile, build, visit, skiff, keys,
     startAudio: () => { audio.start(); earth?.startAudio(); },
     teleport(x, z) {
       cosmonaut.position.set(x, floorAt(x, z), z);

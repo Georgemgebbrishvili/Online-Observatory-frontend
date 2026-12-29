@@ -2295,7 +2295,7 @@
 .moon-hud .build-hud__actions button[data-kind='place'] { color: var(--hud-ink); border-color: #5eead4; background: rgba(20, 70, 64, 0.5); }
 .moon-hud .build-hud__actions button:disabled { opacity: 0.4; }
 /* While building, the place names and walking hints under the crew give way to the console. */
-.moon-hud:has(.build-hud) :is(.moon-hud__foot, .moon-hud__gobase, .moon-hud__jet, .moon-hud__readout) { display: none !important; }
+.moon-hud:has(.build-hud) :is(.moon-hud__foot, .moon-hud__gobase, .moon-hud__jet, .moon-hud__readout, .moon-hud__banner, .moon-hud__hands, .moon-hud__zap, .jupiter-video) { display: none !important; }
 /* A phone on its side: a wider, shorter console beside the key, clear of the thumbs, the keys that act first. */
 @media (max-height: 520px) {
   .build-hud {

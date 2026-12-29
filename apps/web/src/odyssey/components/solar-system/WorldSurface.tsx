@@ -2,7 +2,7 @@
 
 import { BuildAborted, makeSlicer } from '@/odyssey/game/slice';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Aperture, Camera, ChevronsDown, ChevronsUp, Flame, Flashlight, Hand, HelpCircle, Menu, Rocket, RotateCcw, Trophy, Volume2, VolumeX, Wind, X } from 'lucide-react';
+import { Aperture, Camera, ChevronsDown, ChevronsUp, Flame, Flashlight, Hand, Heart, HelpCircle, Menu, Rocket, RotateCcw, Trophy, Volume2, VolumeX, Wind, X, Zap } from 'lucide-react';
 import { photo } from '@/odyssey/game/photo-mode';
 import { useTranslations } from 'use-intl';
 import { makeWorldSurface, type WorldSurfaceHandle } from '@/odyssey/lib/solar-system/world-surface';
@@ -17,6 +17,8 @@ import { currentQuality } from '@/odyssey/game/quality';
 import type { SkyTarget } from '@/odyssey/lib/solar-system/world-earth-tonight';
 import { TelescopeEyepiece } from './TelescopeEyepiece';
 import { BuildHud } from './BuildHud';
+import { JupiterVideo } from './JupiterVideo';
+import { HEARTS } from '@/odyssey/lib/solar-system/jupiter-keys-brain';
 import { GemHud, type GemHudHandle } from './GemHud';
 import { GameStick, tapKey } from './GameStick';
 import { CosmicLoader } from './CosmicLoader';
@@ -108,6 +110,9 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
   const mountRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   /** The glass the touch layout is laid onto (game/hud-layout). */
+  const keysRef = useRef<HTMLDivElement>(null);
+  const keysTextRef = useRef<HTMLSpanElement>(null);
+  const [down, setDown] = useState(false);
   const hudRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<WorldSurfaceHandle | null>(null);
   const landAltRef = useRef<HTMLSpanElement>(null);
@@ -268,6 +273,7 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
       const text = (el: HTMLElement | null, v: string) => { if (el && el.textContent !== v) el.textContent = v; };
       const show = (el: HTMLElement | null, on: boolean) => { if (el && el.hidden === on) el.hidden = !on; };
       let eyepieceOpen = false;
+      let kissed = 0;
       let raf = 0;
       let lastPaint = 0;
       const isTouch = window.matchMedia('(pointer: coarse)').matches;
@@ -295,6 +301,7 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
         root.dataset.indoors = String(tel.indoors);
         root.dataset.driving = String(tel.driving);
 
+        if (world === 'jupiter') setDown(tel.phase === 'touchdown' || tel.phase === 'surface');
         if (tel.ascended) { tel.ascended = false; onReturnRef.current(); return; }
         // Story mode hears what this world is doing (game/story.ts; nothing in the other modes).
         story.observe({ world, landed: tel.phase === 'touchdown' || tel.phase === 'surface', outside: tel.phase === 'surface', readout: tel.readout, altitude: tel.altitude, distance: tel.distanceM });
@@ -422,6 +429,18 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
           show(hint, !!hintKey && (!p.active || tel.hint === 'hover'));
           // The flying lesson is the same everywhere there is a pack: it is the Moon's line.
           if (hintKey) text(hint, tel.hint === 'fly' || tel.hint === 'hover' ? tt(hintKey) : ttw(hintKey));
+        }
+        const foes = tel.keys;
+        const foeEl = keysRef.current;
+        if (foes && foeEl) {
+          show(foeEl, foes.state === 'fight');
+          if (foes.kisses !== kissed) { kissed = foes.kisses; haptic('land'); root.classList.remove('is-kissed'); void root.offsetWidth; root.classList.add('is-kissed'); }
+          text(keysTextRef.current, ttw('keysLeft', { n: foes.left }));
+          foeEl.dataset.hearts = String(foes.hearts);
+          foeEl.dataset.hot = String(foes.hot);
+          foeEl.dataset.boss = String(foes.boss >= 0);
+          foeEl.style.setProperty('--charge', foes.charge.toFixed(2));
+          foeEl.style.setProperty('--boss', Math.max(0, foes.boss).toFixed(2));
         }
         const banner = bannerRef.current;
         if (banner) {
@@ -592,7 +611,7 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
     };
   };
   /** Hold a key on the touch deck. */
-  const deck = (key: 'jump' | 'jet' | 'throttle' | 'use') => hold((on) => {
+  const deck = (key: 'jump' | 'jet' | 'throttle' | 'use' | 'zap') => hold((on) => {
     const c = controlsRef.current;
     if (!c) return;
     c.touchDeck[key] = on;
@@ -628,6 +647,7 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
     },
   };
   const throttleKey = deck('throttle');
+  const zapKey = deck('zap');
   // Under a thumb, every key goes where the player's layout puts it.
   useHudLayout(hudRef, 'surface', touch, [breathable]);
   const useKey = deck('use');
@@ -752,6 +772,16 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
           </div>
         )}
 
+        {world === 'jupiter' && (
+          <div ref={keysRef} className="moon-hud__keyfight" role="status" hidden>
+            <span className="moon-hud__hearts" aria-hidden>{Array.from({ length: HEARTS }, (_, i) => <Heart key={i} size={15} />)}</span>
+            <span ref={keysTextRef} />
+            <i className="moon-hud__zapbar" aria-hidden />
+            <i className="moon-hud__bossbar" aria-hidden />
+          </div>
+        )}
+        {world === 'jupiter' && down && <JupiterVideo paused={!!paused || !!standby} label={tw('music')} closeLabel={tw('musicOff')} />}
+
         {/* ── Top left: where this is, and how fast it is going past. ── */}
         <div className="moon-hud__topleft" data-hud-id="head">
           <div className="moon-hud__head">
@@ -818,7 +848,7 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
               <span>{t('help')}</span>
               <button type="button" onClick={() => setHelp(false)} aria-label={t('close')}><X size={14} aria-hidden /></button>
             </div>
-            <ControlsHelp touch={touch} moon={false} tips={(touch ? TOUCH_TIPS : KEY_TIPS).map((k) => tw(`keys.${k}`))} />
+            <ControlsHelp touch={touch} moon={false} jupiter={world === 'jupiter'} tips={[...(touch ? TOUCH_TIPS : KEY_TIPS), ...(world === 'jupiter' ? [touch ? 't7' : 'r8'] : [])].map((k) => tw(`keys.${k}`))} />
           </div>
         )}
 
@@ -887,6 +917,11 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
           <button type="button" className="moon-hud__jet" data-hud-id="jet" data-pack={!breathable} {...jetKey} aria-label={t('jet')}>
             <Rocket size={18} aria-hidden /><span>{t('jet')}</span>
           </button>
+          {world === 'jupiter' && (
+            <button type="button" className="moon-hud__zap" data-hud-id="gear" {...zapKey} aria-label={tw('zap')}>
+              <Zap size={20} aria-hidden />
+            </button>
+          )}
           <button type="button" className="moon-hud__throttle" data-hud-id="throttle" {...throttleKey} aria-label={t('landing.throttle')}>
             <span className="moon-hud__throttle-fill"><i ref={landThrRef} /></span>
             <Flame size={22} aria-hidden /><span>{t('landing.throttle')}</span>

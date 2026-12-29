@@ -25,11 +25,13 @@ export interface Binding<A extends string> {
   touch?: boolean;
   /** Only the Moon has it (the rover, the expedition log). */
   moonOnly?: boolean;
+  /** Only Jupiter has it (the wrist zapper, for its keys). */
+  jupiterOnly?: boolean;
 }
 
 export type FootAction =
   | 'move' | 'look' | 'zoom' | 'jump' | 'jet' | 'sprint' | 'walk' | 'crouch' | 'interact'
-  | 'headlamp' | 'view' | 'shoulder' | 'map' | 'gears' | 'sound' | 'photo';
+  | 'headlamp' | 'view' | 'shoulder' | 'map' | 'gears' | 'sound' | 'photo' | 'zap';
 
 export const FOOT_BINDINGS: readonly Binding<FootAction>[] = [
   { action: 'move', keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'], keyLabel: 'W A S D', pad: ['leftStick'], padLabel: 'LS', touch: true },
@@ -47,6 +49,8 @@ export const FOOT_BINDINGS: readonly Binding<FootAction>[] = [
   { action: 'shoulder', keys: ['KeyQ'], keyLabel: 'Q', pad: [PAD.RB], padLabel: 'RB' },
   { action: 'map', keys: ['Tab'], keyLabel: 'Tab', pad: [PAD.VIEW], padLabel: 'View', touch: true, moonOnly: true },
   { action: 'gears', keys: ['Digit1', 'Digit2', 'Digit3', 'Digit4'], keyLabel: '1 2 3 4', pad: [PAD.RIGHT], padLabel: '→', touch: true, moonOnly: true },
+  // The left button too, once it holds the pointer (surface-controls).
+  { action: 'zap', keys: ['KeyR'], keyLabel: 'R', pad: [PAD.R3], padLabel: 'R3', touch: true, jupiterOnly: true },
   { action: 'sound', keys: ['KeyM'], keyLabel: 'M', pad: [], padLabel: '' },
   // Taken by photo mode itself (components/play/PhotoMode), on foot and in flight.
   { action: 'photo', keys: ['KeyP'], keyLabel: 'P', pad: [], padLabel: '', touch: true },

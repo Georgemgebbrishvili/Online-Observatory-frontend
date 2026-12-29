@@ -35,6 +35,8 @@ export interface FootInputs {
   headlamp: boolean;
   shoulderSwap: boolean;
   gearRequest?: number | null;
+  /** Held: the wrist zapper. Absent where there is nothing to zap. */
+  zap?: boolean;
 }
 
 /** One source's held controls. */
@@ -48,9 +50,10 @@ export interface FootIntent {
   sprint: boolean;
   walk: boolean;
   use: boolean;
+  zap: boolean;
 }
 
-const idle = (): FootIntent => ({ x: 0, y: 0, jump: false, jet: false, descend: false, sprint: false, walk: false, use: false });
+const idle = (): FootIntent => ({ x: 0, y: 0, jump: false, jet: false, descend: false, sprint: false, walk: false, use: false, zap: false });
 const held = (a: FootAction, down: (code: string) => boolean) => footBinding(a).keys.some(down);
 
 /** The keyboard's held controls. */
@@ -60,7 +63,7 @@ export function intentFromKeys(pressed: ReadonlySet<string>, out: FootIntent = i
   const y = (has('KeyW') || has('ArrowUp') ? 1 : 0) - (has('KeyS') || has('ArrowDown') ? 1 : 0);
   const len = Math.hypot(x, y) || 1;
   out.x = x / len; out.y = y / len;
-  out.jump = held('jump', has); out.jet = held('jet', has); out.descend = held('crouch', has); out.sprint = held('sprint', has); out.walk = held('walk', has); out.use = held('interact', has);
+  out.jump = held('jump', has); out.jet = held('jet', has); out.descend = held('crouch', has); out.sprint = held('sprint', has); out.walk = held('walk', has); out.use = held('interact', has); out.zap = held('zap', has);
   return out;
 }
 
@@ -68,7 +71,7 @@ export function intentFromKeys(pressed: ReadonlySet<string>, out: FootIntent = i
 export function intentFromPad(axes: readonly number[], down: (i: number) => boolean, out: FootIntent = idle()): FootIntent {
   const any = (a: FootAction) => padButtons(footBinding(a)).some(down);
   out.x = deadZone(axes[0] ?? 0); out.y = -deadZone(axes[1] ?? 0);
-  out.jump = any('jump'); out.jet = any('jet'); out.descend = any('crouch'); out.sprint = any('sprint'); out.walk = any('walk'); out.use = any('interact');
+  out.jump = any('jump'); out.jet = any('jet'); out.descend = any('crouch'); out.sprint = any('sprint'); out.walk = any('walk'); out.use = any('interact'); out.zap = any('zap');
   return out;
 }
 
@@ -85,6 +88,7 @@ export interface TouchDeck {
   throttle: boolean;
   /** The lope key. */
   run: boolean;
+  zap: boolean;
 }
 
 export interface SurfaceControlsOptions {
@@ -138,7 +142,8 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
   const keys = idle();
   const pad = idle();
   const padWas: boolean[] = [];
-  const deck: TouchDeck = { x: 0, y: 0, jump: false, jet: false, descend: false, use: false, throttle: false, run: false };
+  const deck: TouchDeck = { x: 0, y: 0, jump: false, jet: false, descend: false, use: false, throttle: false, run: false, zap: false };
+  let mouseZap = false;
   let crouch = false;
 
   const sync = () => {
@@ -158,6 +163,7 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
     input.run = deck.run || (o.touch && Math.hypot(deck.x, deck.y) > TOUCH_RIM);
     input.use = keys.use || pad.use || deck.use;
     input.crouch = crouch;
+    if (input.zap !== undefined) input.zap = keys.zap || pad.zap || deck.zap || mouseZap;
   };
   const toggleCrouch = () => { crouch = !crouch; o.onCrouch(crouch); sync(); };
 
@@ -184,7 +190,7 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
     if (metaChord(e)) { releaseKeys(); return; }
     const a = footActionOf(e.code);
     if (!a || o.paused()) return;
-    if ((a === 'map' && !o.onMap) || (a === 'gears' && input.gearRequest === undefined)) return;
+    if ((a === 'map' && !o.onMap) || (a === 'gears' && input.gearRequest === undefined) || (a === 'zap' && input.zap === undefined)) return;
     e.preventDefault();
     o.wake();
     // Held first, repeat or not: controls re-attached after a pause start
@@ -203,7 +209,7 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
     pressed.clear();
     Object.assign(pad, idle());
     // The lope key is a toggle on the deck, not a held key: it stays as it is.
-    deck.x = deck.y = 0; deck.jump = deck.jet = deck.descend = deck.use = deck.throttle = false;
+    deck.x = deck.y = 0; deck.jump = deck.jet = deck.descend = deck.use = deck.throttle = deck.zap = mouseZap = false;
     input.orbitDX = input.orbitDY = 0;
     orbitId = -1;
     sync();
@@ -222,6 +228,8 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
   const onDown = (e: PointerEvent) => {
     o.wake();
     if (e.button !== 0 || orbitId >= 0 || o.paused()) return;
+    // The click that takes the pointer is not a shot; the ones after it are.
+    if (document.pointerLockElement === mount) { mouseZap = true; sync(); }
     // Touch: the left of the glass belongs to the movement thumb, and a
     // finger that slides off the stick must not also swing the view. Only a
     // drag that starts on the right of the canvas looks around. A mouse owns
@@ -251,7 +259,10 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
       lastX = e.clientX; lastY = e.clientY;
     }
   };
-  const onUp = (e: PointerEvent) => { if (e.pointerId === orbitId) orbitId = -1; };
+  const onUp = (e: PointerEvent) => {
+    if (mouseZap) { mouseZap = false; sync(); }
+    if (e.pointerId === orbitId) orbitId = -1;
+  };
   const onWheel = (e: WheelEvent) => { input.zoom += Math.sign(e.deltaY); e.preventDefault(); };
   // The lock is held from the first click; losing it (Esc) is a pause.
   let lockHeld = false;
@@ -268,12 +279,12 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
     const p = standardPad();
     if (!p || o.paused()) {
       // Unplugged mid-stride: whatever it was holding is let go.
-      if (!p && (pad.x !== 0 || pad.y !== 0 || pad.jump || pad.jet || pad.descend || pad.sprint || pad.walk || pad.use)) { Object.assign(pad, idle()); sync(); }
+      if (!p && (pad.x !== 0 || pad.y !== 0 || pad.jump || pad.jet || pad.descend || pad.sprint || pad.walk || pad.use || pad.zap)) { Object.assign(pad, idle()); sync(); }
       return;
     }
     const down = (i: number) => !!p.buttons[i]?.pressed;
     const wasMoving = pad.x !== 0 || pad.y !== 0;
-    const j = pad.jump; const jt = pad.jet; const dn = pad.descend; const s = pad.sprint; const w = pad.walk; const u = pad.use;
+    const j = pad.jump; const jt = pad.jet; const dn = pad.descend; const s = pad.sprint; const w = pad.walk; const u = pad.use; const z = pad.zap;
     intentFromPad(p.axes, down, pad);
     const moving = pad.x !== 0 || pad.y !== 0;
     if (moving) o.wake();
@@ -289,7 +300,7 @@ export function attachSurfaceControls(opts: SurfaceControlsOptions): SurfaceCont
         padWas[i] = on;
       }
     }
-    if (moving || wasMoving || pad.jump !== j || pad.jet !== jt || pad.descend !== dn || pad.sprint !== s || pad.walk !== w || pad.use !== u) sync();
+    if (moving || wasMoving || pad.jump !== j || pad.jet !== jt || pad.descend !== dn || pad.sprint !== s || pad.walk !== w || pad.use !== u || pad.zap !== z) sync();
   };
 
   window.addEventListener('keydown', onKeyDown);

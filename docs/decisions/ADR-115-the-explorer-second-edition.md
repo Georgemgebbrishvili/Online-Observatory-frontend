@@ -25,3 +25,12 @@
 - The repository grows by about 65 MB of game assets.
 - A refresh is the same copy and rewrite again, into `src/odyssey/`.
 - If the first edition's extras are carried over, it can be removed with its 27 MB.
+
+## Amendment, 2026-12-29: Jupiter's keys and its video
+
+The maintainer asked for the flying keys of the "Mateo O Algo" video on Jupiter, with that video's
+own sound. The keys are drawn and voiced by the game. The video's sound is someone else's work, so
+it is not copied into the repository: it plays in YouTube's own player (`youtube-nocookie.com`), in
+sight, on Jupiter only, following the game's sound and pause, and it can be closed. This narrows
+decision 3: `/explorer/play` alone may frame that one host; the first edition and every other page
+may not. Nothing is requested from YouTube until the player has landed on Jupiter.

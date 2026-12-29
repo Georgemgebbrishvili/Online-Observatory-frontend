@@ -1809,7 +1809,9 @@
           "r6": "This is a floating station, not ground: the deck rides on the clouds, and the railing keeps you on it",
           "r7": "Look up: Io, Europa, Ganymede and Callisto stand in a line across the northern sky.",
           "t5": "The amber key reads the panel in front of you",
-          "t6": "This is a floating station, not ground: the deck rides on the clouds, and the railing keeps you on it"
+          "t6": "This is a floating station, not ground: the deck rides on the clouds, and the railing keeps you on it",
+          "r8": "Keys with lips: hold the left button or R to zap, let the zapper cool, and step aside when one puckers",
+          "t7": "Keys with lips: hold the zapper key, let it cool, and step aside when one puckers"
         },
         "pois": {
           "habitat0": "Habitat 1 — crew quarters",
@@ -1839,8 +1841,18 @@
         },
         "banner": {
           "arrived": "Jupiter Outpost — floating on the cloud tops · welcome aboard",
-          "backAtBase": "Back at the base"
-        }
+          "backAtBase": "Back at the base",
+          "keys1": "The keys of Jupiter want a kiss. Zap them, and sidestep when the lips pucker",
+          "keys2": "More keys. They come two at a time",
+          "keys3": "The Master Key. Hit it while it puckers to stun it",
+          "waveDone": "Gone, for now",
+          "kissedOut": "Kissed out. Back to the ship: they are coming again",
+          "won": "Every key is gone. Jupiter is quiet"
+        },
+        "keysLeft": "{n, plural, one {# key left} other {# keys left}}",
+        "music": "Jupiter's music on YouTube",
+        "musicOff": "Close the video and its music",
+        "zap": "Zapper"
       },
       "saturn": {
         "place": "Saturn Outpost · floating station",
@@ -2095,10 +2107,12 @@
         "view": "Camera — top right: shoulder, helmet, wide",
         "map": "The objective card — tap it for the expedition log",
         "gears": "The gear key — the rover's speed",
-        "photo": "Photo — top right: the game holds still, drag to look, pinch to zoom"
+        "photo": "Photo — top right: the game holds still, drag to look, pinch to zoom",
+        "zap": "Zapper — hold to fire; let it cool"
       },
       "lampOn": "Headlamp on",
-      "photo": "photo mode: the game holds still, the camera is yours"
+      "photo": "photo mode: the game holds still, the camera is yours",
+      "zap": "the wrist zapper: hold it; it overheats if you never let go"
     },
     "build": {
       "title": "Build",
