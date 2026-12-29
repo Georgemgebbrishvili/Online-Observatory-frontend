@@ -1,0 +1,62 @@
+/* The game's glass, kept clear: words without boxes, the rare keys in the
+   menu, and under a thumb only what flies or walks. Loaded after the sheets
+   it trims (play/page.tsx). */
+
+/* ── On the ground ── */
+.moon-surface .moon-hud__head { padding: 0; background: none; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
+.moon-hud__place { font-size: 11px; letter-spacing: 0.14em; opacity: 0.85; }
+.moon-hud__strip-wrap { background: none; }
+.moon-hud__banner { top: calc(var(--edge-top) + 52px); }
+.moon-hud__banner span { padding: 0; border: 0; background: none; font-size: 12px; }
+.moon-hud__foot { bottom: calc(var(--edge-bottom) + 24px); }
+.moon-hud__hint { padding: 0; background: none; color: var(--hud-ink); opacity: 0.8; }
+.moon-hud__hands { bottom: var(--edge-bottom); }
+.moon-surface .moon-hud__gobase {
+  top: calc(var(--edge-top) + 52px);
+  right: var(--edge-right);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.moon-hud__gobase span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ── In flight, on a desk: the console is one short line. ── */
+.flight-hud__sub { display: none; }
+
+@media (pointer: coarse) {
+  .moon-hud__full, .flight-hud .flight-hud__full,
+  .flight-hud .flight-hud__nav, .flight-hud .flight-weapon { display: none !important; }
+
+  .moon-hud__top .moon-hud__round, .flight-hud__top-keys .flight-hud__round { background: rgba(6, 10, 20, 0.32); }
+  .moon-hud__move .game-stick, .flight-hud .game-stick { background: rgba(6, 10, 20, 0.2); }
+  .game-stick__axis::before, .game-stick__axis::after { display: none; }
+  .moon-hud__stance-keys .moon-hud__key { width: 44px; height: 44px; border-radius: 50%; background: rgba(6, 10, 20, 0.32); }
+  .moon-hud__stance-keys .moon-hud__key span { display: none; }
+  .moon-hud__jump { width: 66px; height: 66px; background: rgba(6, 10, 20, 0.32) !important; }
+  .moon-hud__hands { bottom: auto; top: calc(var(--edge-top) + 8px); right: calc(var(--edge-right) + 54px); }
+  .moon-hud__foot { bottom: calc(var(--edge-bottom) + 210px); }
+  .flight-hud .flight-hud__readings .flight-hud__reading:last-child { display: none; }
+}
+@media (pointer: coarse) and (max-height: 500px) {
+  .moon-hud__foot { bottom: calc(var(--edge-bottom) + 8px); width: min(420px, calc(100% - 340px)); }
+}
+/* Later than the layout's own rules (solar-system.css, "Back to base"). */
+.moon-hud.moon-hud[data-hud-layout='on'] .moon-hud__gobase { right: var(--edge-right); top: calc(var(--edge-top) + 52px); }
+.moon-hud .moon-hud__gems-label { display: none; }
+@media (pointer: coarse) {
+  .moon-hud.moon-hud[data-hud-layout='on'] .moon-hud__gobase { top: calc(var(--edge-top) + 96px); }
+  .moon-hud.moon-hud[data-hud-layout='on'][data-hud-orient='port'] .moon-hud__gobase { top: calc(var(--edge-top) + 142px); }
+}
+@media (pointer: coarse) and (max-width: 599px) {
+  .moon-hud__banner { top: calc(var(--edge-top) + 78px); width: calc(100% - 24px); }
+  .moon-hud__banner span { font-size: 11px; }
+}
+/* On a desk: one slim bar — the radar, the speed, the bars — and small keys. */
+@media (pointer: fine) {
+  .flight-hud .flight-hud__range, .flight-hud .flight-hud__readings .flight-hud__reading:last-child { display: none; }
+  .flight-hud .flight-hud__console { width: auto; justify-self: center; gap: 14px; padding: 4px 16px 4px 8px; border-radius: 999px; background: rgba(6, 10, 20, 0.36); }
+  .flight-hud .flight-hud__speed { width: 58px; height: 58px; margin: 0; }
+  .flight-hud .flight-hud__speed-value { font-size: 16px; }
+  .flight-hud .flight-hud__speed .flight-hud__console-label { display: none; }
+}

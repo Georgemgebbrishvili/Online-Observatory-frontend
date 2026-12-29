@@ -3,17 +3,15 @@
 import dynamic from "next/dynamic";
 import { IntlProvider } from "use-intl";
 
-import { brand } from "@/brand";
-
-import { CosmicLoader } from "@/voyage/components/solar-system/CosmicLoader";
-import messages from "@/voyage/messages/voyage.en.json";
+import { TitleSky } from "@/odyssey/components/play/Horizon";
+import messages from "@/odyssey/messages/odyssey.en.json";
 
 /** The whole game is one chunk that only this route asks for. */
-const GameShell = dynamic(() => import("@/voyage/components/play/GameShell"), {
+const GameShell = dynamic(() => import("@/odyssey/components/play/GameShell"), {
   ssr: false,
   loading: () => (
     <div className="game-shell">
-      <CosmicLoader label={brand.en.game} progress={0.02} />
+      <TitleSky />
     </div>
   ),
 });

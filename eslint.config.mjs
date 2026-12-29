@@ -60,5 +60,6 @@ export default defineConfig([
     "apps/mobile/**",
     // ADR-089: the Explorer game is Skychaser's Voyage engine, kept as written.
     "apps/web/src/voyage/**",
+    "apps/web/src/odyssey/**",
   ]),
 ]);

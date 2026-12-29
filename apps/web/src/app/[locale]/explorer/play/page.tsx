@@ -6,10 +6,11 @@ import { isLocale } from "@/i18n/config";
 import { explorerCopy } from "@/i18n/resources/explorer";
 import { localizedMetadata } from "@/lib/seo";
 import { palette } from "@/styles/tokens";
-import "@/voyage/styles/solar-system.css";
-import "@/voyage/styles/suit-jet.css";
-import "@/voyage/styles/landing.css";
-import "@/voyage/styles/voyage.css";
+import "@/odyssey/styles/solar-system.css";
+import "@/odyssey/styles/suit-jet.css";
+import "@/odyssey/styles/landing.css";
+import "@/odyssey/styles/compact.css";
+import "@/odyssey/styles/play.css";
 
 type ExplorerPlayRouteProps = {
   params: Promise<{ locale: string }>;
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
   themeColor: palette.canvas,
 };
 
-/** The game itself (ADR-089), full screen, on this site. */
+/** The game itself (ADR-089, ADR-115), full screen, on this site. */
 export default async function ExplorerPlayRoute({ params }: ExplorerPlayRouteProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

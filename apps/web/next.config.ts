@@ -109,12 +109,12 @@ const nextConfig: NextConfig = {
       },
       {
         // Listed after the site-wide entry, so this policy replaces it on the game's page.
-        source: "/:locale(en|ka)/explorer/play",
+        source: "/:locale(en|ka)/explorer/:edition(play|classic)",
         headers: [{ key: "Content-Security-Policy", value: explorerGamePolicy }],
       },
       {
         // The game's planets, models and Tbilisi terrain change only with a new release.
-        source: "/voyage/:path*",
+        source: "/:game(voyage|odyssey)/:path*",
         headers: [
           {
             key: "Cache-Control",

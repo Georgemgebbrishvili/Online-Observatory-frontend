@@ -5,5 +5,5 @@
  *  leaving the page is how fullscreen, pointer lock and keyboard lock are all
  *  released at once. */
 export function exitToSite() {
-  window.location.assign(window.location.pathname.replace(/\/play\/?$/, ''));
+  window.location.assign(window.location.pathname.replace(/\/(play|classic)\/?$/, ''));
 }

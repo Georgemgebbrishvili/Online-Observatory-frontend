@@ -3,7 +3,11 @@
 import { useState } from "react";
 
 import type { Locale } from "@/i18n/config";
-import { explorerCopy, explorerGamePath } from "@/i18n/resources/explorer";
+import {
+  explorerClassicPath,
+  explorerCopy,
+  explorerGamePath,
+} from "@/i18n/resources/explorer";
 
 /**
  * The game's launch screen: a still from the game behind, the name, one button. A press
@@ -47,7 +51,9 @@ export function ExplorerLaunch({ locale }: { locale: Locale }) {
           </svg>
           <span>{launching ? copy.launching : copy.launch}</span>
         </a>
-        <p className="explorer-note">{copy.note}</p>
+        <p className="explorer-note">
+          {copy.note} <a href={explorerClassicPath(locale)}>{copy.classic}</a>
+        </p>
         <ul className="explorer-features">
           {copy.features.map((feature) => (
             <li key={feature.title}>

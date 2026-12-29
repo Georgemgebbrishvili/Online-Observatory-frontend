@@ -20,6 +20,7 @@ describe("brand", () => {
       .filter((file) => file !== path.join(src, "brand.ts"))
       // ADR-089: the Explorer game is Skychaser's Voyage engine, kept as written.
       .filter((file) => !file.startsWith(path.join(src, "voyage") + path.sep))
+      .filter((file) => !file.startsWith(path.join(src, "odyssey") + path.sep))
       .filter((file) => !/\.test\.[^/]+$/.test(file))
       .flatMap((file) =>
         readFileSync(file, "utf8")
