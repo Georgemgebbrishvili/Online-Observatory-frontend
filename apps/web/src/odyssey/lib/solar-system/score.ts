@@ -1,25 +1,27 @@
 // The game's music: original pieces rendered by scripts/make-score.py, one
 // for each kind of place, streamed when first needed and crossfaded. Jupiter
-// opens with the keys' own theme, once, and then has the giants' music.
+// has a storm of its own, and a chase for as long as the keys attack.
 
 import { onSoundChange, soundLevel } from '@/odyssey/lib/solar-system/sound-prefs';
 import { closeAudio, holdAudio, quiet } from '@/odyssey/lib/solar-system/audio-lifecycle';
 import type { GameScene } from '@/odyssey/game/save';
 
-export type Track = 'orbit' | 'stone' | 'dust' | 'giants' | 'home' | 'jupiter';
+export type Track = 'voyage' | 'hollow' | 'ember' | 'abyss' | 'homeward' | 'storm' | 'chase';
 
 /** Music from far off: quiet, its highs lost on the way, most of it echo. */
-const GAIN = 0.12;
+const GAIN = 0.14;
 const HIGHS = 1500;
 const ECHO = 3;
+/** The chase is nearer than the rest. */
+const CHASE = 2.2;
 /** Crossfade, s: how long the piece being left takes to go. */
 const FADE = 2.5;
 
 const PLACE: Record<GameScene, Track> = {
-  orbit: 'orbit', moon: 'stone', mercury: 'stone', venus: 'dust', mars: 'dust', proximaB: 'dust',
-  earth: 'home', jupiter: 'jupiter', saturn: 'giants', uranus: 'giants', neptune: 'giants',
+  orbit: 'voyage', moon: 'hollow', mercury: 'hollow', venus: 'ember', mars: 'ember', proximaB: 'ember',
+  earth: 'homeward', jupiter: 'storm', saturn: 'abyss', uranus: 'abyss', neptune: 'abyss',
 };
-export const trackFor = (scene: GameScene, aboard: boolean): Track => (aboard ? 'home' : PLACE[scene]);
+export const trackFor = (scene: GameScene, aboard: boolean, chased = false): Track => (aboard ? 'homeward' : chased ? 'chase' : PLACE[scene]);
 
 let hushed = false;
 const onHush = new Set<() => void>();
@@ -36,9 +38,9 @@ function distance(c: AudioContext): AudioNode {
   far.type = 'lowpass';
   far.frequency.value = HIGHS;
   const tail = c.createBuffer(2, Math.round(c.sampleRate * ECHO), c.sampleRate);
-  for (let ch = 0; ch < 2; ch += 1) {
+  for (let ch = 0; ch < 2; ch++) {
     const d = tail.getChannelData(ch);
-    for (let i = 0; i < d.length; i += 1) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
   }
   const echo = c.createConvolver();
   echo.buffer = tail;
@@ -89,12 +91,9 @@ export function makeScore(): Score {
       }
       const el = new Audio(`/odyssey/explore/music/${track}.mp3`);
       const gain = c.createGain();
-      if (track === 'jupiter') el.addEventListener('ended', () => { if (now?.el === el) begin('giants'); });
-      else {
-        el.loop = true;
-        gain.gain.value = 0;
-        gain.gain.setTargetAtTime(1, c.currentTime, FADE / 3);
-      }
+      el.loop = true;
+      gain.gain.value = 0;
+      gain.gain.setTargetAtTime(track === 'chase' ? CHASE : 1, c.currentTime, track === 'chase' ? 0.15 : FADE / 3);
       c.createMediaElementSource(el).connect(gain).connect(master!);
       now = { el, gain };
       apply();

@@ -48,3 +48,10 @@ short theme that plays once on arrival at Jupiter. It follows the game's one sou
 The maintainer wants no YouTube player on the page, so the game keeps its own music, now heard from
 far off: quieter, its highs lost, with an echo. Jupiter's keys keep the game's own sounds. The ship
 flies with momentum, and its engines burn short and pale with a low rumble.
+
+## Amendment, 2026-12-31 (later): new music, a chase, and the keys' kisses
+
+The maintainer asked for new songs. Every piece is replaced by a new original one, and Jupiter has two:
+a storm, and a chase that plays while the keys attack. The nearest key kisses at the crew, faster and
+louder the closer it is. All of it is synthesised by `scripts/make-score.py` in the game's repository;
+no recording is used.

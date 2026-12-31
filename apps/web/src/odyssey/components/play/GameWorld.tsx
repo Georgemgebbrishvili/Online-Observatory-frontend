@@ -16,6 +16,7 @@ import { dropPrefetch, prefetchModels } from '@/odyssey/game/models';
 import { assetsFor } from '@/odyssey/lib/solar-system/surface-assets';
 import type { GameScene } from '@/odyssey/game/save';
 import type { GameMode } from '@/odyssey/game/mode';
+import { onKeyChase } from '@/odyssey/lib/solar-system/key-chase';
 import { StoryHud } from './StoryHud';
 import { settle } from '@/odyssey/game/settle';
 import { useExploreRewards } from './useExploreRewards';
@@ -118,10 +119,12 @@ export function GameWorld({ scene, state, mode, room, epoch, onTurn }: GameWorld
   }, [state]);
   // The music for where the player is; it carries on through the loads between.
   const score = useRef<Score | null>(null);
+  const [chased, setChased] = useState(false);
+  useEffect(() => onKeyChase(setChased), []);
   useEffect(() => () => { score.current?.dispose(); score.current = null; }, []);
   useEffect(() => {
-    if (state === 'playing') (score.current ??= makeScore()).play(trackFor(scene, aboard));
-  }, [state, scene, aboard]);
+    if (state === 'playing') (score.current ??= makeScore()).play(trackFor(scene, aboard, chased));
+  }, [state, scene, aboard, chased]);
   const [landscape, setLandscape] = useState(false);
   const [zoomTo, setZoomTo] = useState<number | null>(null);
   const [orbitReady, setOrbitReady] = useState(false);

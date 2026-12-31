@@ -18,6 +18,7 @@ import type { SkyTarget } from '@/odyssey/lib/solar-system/world-earth-tonight';
 import { TelescopeEyepiece } from './TelescopeEyepiece';
 import { BuildHud } from './BuildHud';
 import { HEARTS } from '@/odyssey/lib/solar-system/jupiter-keys-brain';
+import { setKeyChase } from '@/odyssey/lib/solar-system/key-chase';
 import { GemHud, type GemHudHandle } from './GemHud';
 import { GameStick, tapKey } from './GameStick';
 import { CosmicLoader } from './CosmicLoader';
@@ -298,6 +299,7 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
         root.dataset.skiff = String(tel.skiff);
         root.dataset.indoors = String(tel.indoors);
         root.dataset.driving = String(tel.driving);
+        setKeyChase(tel.keys?.state === 'fight' && tel.phase === 'surface' && !tel.indoors);
 
         if (tel.ascended) { tel.ascended = false; onReturnRef.current(); return; }
         // Story mode hears what this world is doing (game/story.ts; nothing in the other modes).
@@ -528,6 +530,7 @@ export function WorldSurface({ world, onReturn, room, paused, standby, onProgres
       raf = requestAnimationFrame(paint);
       return () => {
         cancelAnimationFrame(raf);
+        setKeyChase(false);
         cancelRebuild?.();
         controls.detach();
         controlsRef.current = null;

@@ -121,6 +121,7 @@ export function makeJupiterKeys(opts: { lite: boolean; onEvent: (e: KeyEvent) =>
   let nextSpark = 0;
   let sparking = 0;
   let dry = 0;
+  let hush = 0;
   const m4 = new THREE.Matrix4(); const face = new THREE.Matrix4(); const q = new THREE.Quaternion(); const tilt = new THREE.Quaternion(); const e = new THREE.Euler();
   const p = new THREE.Vector3(); const sc = new THREE.Vector3(); const col = new THREE.Color();
 
@@ -149,6 +150,22 @@ export function makeJupiterKeys(opts: { lite: boolean; onEvent: (e: KeyEvent) =>
     update(dt, t, who, aim, fire, lights) {
       for (const ev of brain.update(dt, who)) report(ev);
       dry = Math.max(0, dry - dt);
+      hush -= dt;
+      if (hush <= 0 && brain.telemetry.state === 'fight' && !who.safe) {
+        // Kiss, kiss, kiss: the nearest key's, a panic by the time it is here.
+        let d = 1e9; let nearest: KeyFoe | null = null;
+        for (const k of brain.keys) {
+          if (k.state === 'gone' || k.state === 'dizzy') continue;
+          const dk = Math.hypot(k.x - who.x, k.z - who.z);
+          if (dk < d) { d = dk; nearest = k; }
+        }
+        if (nearest) {
+          const near = nearest.state === 'lunge' ? 1 : Math.max(0, Math.min(0.85, 1 - (d - 4) / 22));
+          const flat = Math.hypot(aim.dx, aim.dz) || 1;
+          sounds.smack(near, ((nearest.z - who.z) * aim.dx - (nearest.x - who.x) * aim.dz) / (flat * (d || 1)));
+          hush = 0.62 - 0.47 * near;
+        } else hush = 0.2;
+      }
       if (fire) {
         const shot = brain.shoot(aim);
         if (shot) {
