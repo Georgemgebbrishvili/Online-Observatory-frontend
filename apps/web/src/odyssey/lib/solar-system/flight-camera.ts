@@ -286,7 +286,7 @@ export function makeCameraRig(): CameraRig {
       // The entry buffets in earnest: the heat's own shake, and the frame
       // shuddering under the air (or the burn) on top of it. The boost and
       // top-speed hum swell in and out rather than switching on a frame.
-      const hum = (f.boost ? 0.09 : 0) + 0.05 * THREE.MathUtils.smoothstep(f.speedFrac, 0.85, 1);
+      const hum = (f.boost ? 0.04 : 0) + 0.015 * THREE.MathUtils.smoothstep(f.speedFrac, 0.85, 1);
       buffetS = snap ? hum : buffetS + (hum - buffetS) * (1 - Math.exp(-dt * 6));
       const buffet = buffetS + f.heat * 0.5 + f.entry * 0.55;
       const amp = (impulse + buffet) * motionK;
@@ -345,7 +345,7 @@ export function makeCameraRig(): CameraRig {
         if (snap) back = backTarget;
         back += (backTarget - back) * (1 - Math.exp(-dt * 3.5));
         // Turning swings the rig to the outside and lets it fall on a climb.
-        const swing = f.camBack * 0.42;
+        const swing = f.camBack * 0.6;
         offset.copy(fwd).multiplyScalar(-back * P.back)
           .addScaledVector(up, f.camUp * P.up - swingPitch * swing * 0.5)
           .addScaledVector(right, f.camBack * P.side + swingYaw * swing);
@@ -432,8 +432,8 @@ export function makeCameraRig(): CameraRig {
       // The lens opens with speed and boost; a surge punches it wider for
       // a beat (a regime change reads as the drive taking hold).
       const viewFov = f.view === 'flyby' ? -14 : f.view === 'low' || f.view === 'side' ? PROFILES[f.view].fov : 0;
-      let fovTarget = f.fov + fovOffset() + viewFov + (f.boost ? 9 : 0) * (reduced ? 0.5 : 1)
-        + 7 * Math.min(1, f.speedFrac) ** 2 + 4 * f.entry + 7 * surgeK * motionK;
+      let fovTarget = f.fov + fovOffset() + viewFov + (f.boost ? 3 : 0) * (reduced ? 0.5 : 1)
+        + 4 * Math.min(1, f.speedFrac) ** 2 + 4 * f.entry + 4 * surgeK * motionK;
       if (shot && shot.weight > 0.001) fovTarget += (shot.fov - fovTarget) * easeInOut(Math.min(1, shot.weight));
       if (snap || fov === 0) fov = fovTarget;
       fov += (fovTarget - fov) * (1 - Math.exp(-dt * 3.2));

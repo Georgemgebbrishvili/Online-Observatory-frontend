@@ -1,9 +1,5 @@
 // What the ship leaves behind it and what shows on it when it is hurt.
 //
-// - Engine trails: a ribbon of hot exhaust from each main engine, left in
-//   space where the ship was, so turns draw a curve. It brightens and
-//   lengthens with throttle and boost, and is capped in length so the fast
-//   drive leaves a streak, not a line across the system.
 // - Shield: an egg of light around the hull that is invisible until hit,
 //   then flares with a ripple running out from where the shot landed.
 // - Damage: below half hull the ship smokes; below a quarter it trails
@@ -16,27 +12,15 @@
 import * as THREE from 'three';
 import { softSpriteTexture } from '@/odyssey/lib/solar-system/soft-sprite';
 
-const TRAIL_POINTS = 48;
-/** Trails drawn at most: the outer engines of a bigger cluster carry it. */
-const MAX_TRAILS = 4;
-const TRAIL_LIFE = 0.7;
-const TRAIL_STEP = 1 / 60;
 const SMOKE_N = 72;
 const SMOKE_LIFE = 1.6;
 const EMBER_LIFE = 0.55;
 const SHIELD_FLASH = 0.55;
 
 export interface ShipFxFrame {
-  /** Engine glow anchors (world transforms read from them). */
-  emitters: readonly THREE.Object3D[];
   /** The hull: smoke comes off it, the shield wraps it. */
   hull: THREE.Object3D;
   camera: THREE.Camera;
-  /** 0..1 how hard the mains are burning. */
-  throttle: number;
-  boost: boolean;
-  /** Drive colour. */
-  color: THREE.Color;
   /** 0..1 of full hull. */
   hullFrac: number;
   /** False while crashed, jumping, out on EVA or in the cockpit view of a hidden ship. */
@@ -44,7 +28,7 @@ export interface ShipFxFrame {
 }
 
 export interface ShipFx {
-  /** World-space: trails and smoke. */
+  /** World-space: the smoke. */
   group: THREE.Group;
   /** Rides on the ship: the shield egg. */
   shield: THREE.Mesh;
@@ -53,45 +37,10 @@ export interface ShipFx {
   /** A hit on the shield; `from` is a world point the shot came from, or null. */
   shieldHit: (from: THREE.Vector3 | null, strength: number) => void;
   update: (dt: number, f: ShipFxFrame) => void;
-  /** Drop every trail and puff, e.g. after a respawn or a jump. */
+  /** Drop every puff, e.g. after a respawn or a jump. */
   clear: () => void;
   dispose: () => void;
 }
-
-interface Trail {
-  pts: Float32Array;
-  ages: Float32Array;
-  count: number;
-  since: number;
-  geom: THREE.BufferGeometry;
-  pos: Float32Array;
-  alpha: Float32Array;
-  mesh: THREE.Mesh;
-}
-
-const trailVert = /* glsl */ `
-  attribute float aAlpha;
-  varying float vAlpha;
-  varying float vEdge;
-  void main() {
-    vAlpha = aAlpha;
-    vEdge = mod(float(gl_VertexID), 2.0) * 2.0 - 1.0;
-    gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0);
-  }
-`;
-const trailFrag = /* glsl */ `
-  uniform vec3 uColor;
-  uniform float uGain;
-  varying float vAlpha;
-  varying float vEdge;
-  void main() {
-    float across = 1.0 - vEdge * vEdge;
-    float a = vAlpha * across * uGain;
-    // White-hot along the centre of a fresh trail, the drive colour at the edges and as it cools.
-    vec3 c = mix(uColor, vec3(1.0, 0.97, 0.9), pow(across, 3.0) * vAlpha * 0.7);
-    gl_FragColor = vec4(c * a, a);
-  }
-`;
 
 const puffVert = /* glsl */ `
   attribute float aSize;
@@ -159,37 +108,6 @@ export function makeShipFx(H: number, length: number): ShipFx {
   const group = new THREE.Group();
   group.name = 'shipFx';
 
-  // ── Engine trails. ──
-  const trailMat = new THREE.ShaderMaterial({
-    vertexShader: trailVert,
-    fragmentShader: trailFrag,
-    uniforms: { uColor: { value: new THREE.Color() }, uGain: { value: 0 } },
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-  });
-  const index: number[] = [];
-  for (let i = 0; i < TRAIL_POINTS - 1; i++) {
-    const a = i * 2;
-    index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-  }
-  const trails: Trail[] = [];
-  for (let e = 0; e < MAX_TRAILS; e++) {
-    const geom = new THREE.BufferGeometry();
-    const pos = new Float32Array(TRAIL_POINTS * 2 * 3);
-    const alpha = new Float32Array(TRAIL_POINTS * 2);
-    geom.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-    geom.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1).setUsage(THREE.DynamicDrawUsage));
-    geom.setIndex(index);
-    const mesh = new THREE.Mesh(geom, trailMat);
-    mesh.frustumCulled = false;
-    mesh.visible = false;
-    mesh.renderOrder = 2;
-    group.add(mesh);
-    trails.push({ pts: new Float32Array(TRAIL_POINTS * 3), ages: new Float32Array(TRAIL_POINTS), count: 0, since: 0, geom, pos, alpha, mesh });
-  }
-
   // ── Smoke and embers off a hurt hull. ──
   const puffGeom = new THREE.BufferGeometry();
   const puffPos = new Float32Array(SMOKE_N * 3);
@@ -250,8 +168,6 @@ export function makeShipFx(H: number, length: number): ShipFx {
 
   const tmp = new THREE.Vector3();
   const tmp2 = new THREE.Vector3();
-  const side = new THREE.Vector3();
-  const camPos = new THREE.Vector3();
   const inv = new THREE.Matrix4();
   const q = new THREE.Quaternion();
 
@@ -297,88 +213,6 @@ export function makeShipFx(H: number, length: number): ShipFx {
     update(dt, f) {
       // A model hull arrives after the ship is built: fit to it when it does.
       if (f.hull.children.length !== fittedTo) fx.fit(f.hull);
-      f.camera.getWorldPosition(camPos);
-      const gain = f.visible ? Math.min(1.4, 0.15 + f.throttle * 0.75 + (f.boost ? 0.5 : 0)) : 0;
-      const cap = (f.boost ? 70 : 42) * H;
-      trailMat.uniforms.uColor.value.copy(f.color);
-      trailMat.uniforms.uGain.value += (gain - trailMat.uniforms.uGain.value) * (1 - Math.exp(-dt * 8));
-
-      for (let e = 0; e < trails.length; e++) {
-        const t = trails[e];
-        const n = f.emitters.length;
-        // Spread over the cluster: with more engines than trails, every other one.
-        const src = n > 0 && e < n ? f.emitters[n <= MAX_TRAILS ? e : Math.round(e * (n - 1) / (MAX_TRAILS - 1))] : null;
-        for (let i = 0; i < t.count; i++) t.ages[i] += dt;
-        while (t.count > 0 && t.ages[t.count - 1] > TRAIL_LIFE) t.count--;
-        if (!src || !f.visible) {
-          t.count = 0;
-        } else {
-          src.getWorldPosition(tmp);
-          t.since += dt;
-          if (t.count === 0 || t.since >= TRAIL_STEP) {
-            // Shift down and lay a new point at the head.
-            t.since = 0;
-            const n = Math.min(TRAIL_POINTS - 1, t.count);
-            t.pts.copyWithin(3, 0, n * 3);
-            t.ages.copyWithin(1, 0, n);
-            t.count = n + 1;
-          }
-          t.pts[0] = tmp.x;
-          t.pts[1] = tmp.y;
-          t.pts[2] = tmp.z;
-          t.ages[0] = 0;
-          // Keep the streak short in space, however fast the ship.
-          let run = 0;
-          for (let i = 1; i < t.count; i++) {
-            const dx = t.pts[i * 3] - t.pts[i * 3 - 3];
-            const dy = t.pts[i * 3 + 1] - t.pts[i * 3 - 2];
-            const dz = t.pts[i * 3 + 2] - t.pts[i * 3 - 1];
-            const seg = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            if (run + seg > cap) {
-              // Cut the last piece short at the cap.
-              const k = (cap - run) / seg;
-              t.pts[i * 3] = t.pts[i * 3 - 3] + dx * k;
-              t.pts[i * 3 + 1] = t.pts[i * 3 - 2] + dy * k;
-              t.pts[i * 3 + 2] = t.pts[i * 3 - 1] + dz * k;
-              t.count = i + 1;
-              break;
-            }
-            run += seg;
-          }
-        }
-        const live = t.count >= 2 && trailMat.uniforms.uGain.value > 0.01;
-        t.mesh.visible = live;
-        if (!live) continue;
-        const width = (f.boost ? 0.34 : 0.24) * H;
-        for (let i = 0; i < TRAIL_POINTS; i++) {
-          const k = Math.min(i, t.count - 1);
-          const a = k * 3;
-          const b = Math.min(k + 1, t.count - 1) * 3;
-          const c = Math.max(k - 1, 0) * 3;
-          tmp.set(t.pts[a], t.pts[a + 1], t.pts[a + 2]);
-          tmp2.set(t.pts[c] - t.pts[b], t.pts[c + 1] - t.pts[b + 1], t.pts[c + 2] - t.pts[b + 2]);
-          side.subVectors(camPos, tmp).cross(tmp2);
-          const sl = side.length();
-          const age = i < t.count ? t.ages[k] / TRAIL_LIFE : 1;
-          const along = i / (TRAIL_POINTS - 1);
-          const w = width * (0.35 + 0.65 * (1 - age)) * (1 + age * 1.4);
-          if (sl > 1e-12) side.multiplyScalar(w / sl);
-          else side.set(0, 0, 0);
-          t.pos[i * 6] = tmp.x + side.x;
-          t.pos[i * 6 + 1] = tmp.y + side.y;
-          t.pos[i * 6 + 2] = tmp.z + side.z;
-          t.pos[i * 6 + 3] = tmp.x - side.x;
-          t.pos[i * 6 + 4] = tmp.y - side.y;
-          t.pos[i * 6 + 5] = tmp.z - side.z;
-          const fade = i < t.count ? Math.pow(1 - age, 1.6) * (1 - along * 0.3) : 0;
-          // The first point sits inside the nozzle glow: ease it in.
-          const head = Math.min(1, i / 2);
-          t.alpha[i * 2] = t.alpha[i * 2 + 1] = fade * head;
-        }
-        (t.geom.attributes.position as THREE.BufferAttribute).needsUpdate = true;
-        (t.geom.attributes.aAlpha as THREE.BufferAttribute).needsUpdate = true;
-      }
-
       // ── Smoke from a hurt hull. ──
       const hurt = f.visible ? THREE.MathUtils.clamp((0.5 - f.hullFrac) / 0.5, 0, 1) : 0;
       puffDebt += hurt > 0 ? dt * (10 + 40 * hurt) : 0;
@@ -446,10 +280,6 @@ export function makeShipFx(H: number, length: number): ShipFx {
       shield.visible = f.visible && shieldT < 1;
     },
     clear() {
-      for (const t of trails) {
-        t.count = 0;
-        t.mesh.visible = false;
-      }
       puffAge.fill(-1);
       puffs.visible = false;
       puffDebt = 0;
@@ -457,8 +287,6 @@ export function makeShipFx(H: number, length: number): ShipFx {
       shield.visible = false;
     },
     dispose() {
-      for (const t of trails) t.geom.dispose();
-      trailMat.dispose();
       puffGeom.dispose();
       puffMat.dispose();
       shield.geometry.dispose();

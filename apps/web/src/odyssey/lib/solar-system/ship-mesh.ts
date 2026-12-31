@@ -11,7 +11,7 @@ import { cachedTexture } from '@/odyssey/lib/solar-system/texture-cache';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { softSpriteTexture } from '@/odyssey/lib/solar-system/soft-sprite';
 import { acquireModel, type ModelHandle } from '@/odyssey/game/models';
-import { applySkin, rebaseSkin, type PaintTargets, type SkinId } from '@/odyssey/lib/solar-system/ship-skins';
+import { plumeHazeColor, applySkin, rebaseSkin, type PaintTargets, type SkinId } from '@/odyssey/lib/solar-system/ship-skins';
 
 export type ShipKind = 'kestrel' | 'xfoil' | 'cruiser' | 'endurance';
 
@@ -141,9 +141,8 @@ function throatTexture(): THREE.Texture {
 }
 
 /** Engine core, nozzle bell and plume, tinted by the drive colour. The
- *  plume is two cones: a wide soft haze in the drive's own colour, and a
- *  long narrow core pushed past white so the bloom pass turns it into the
- *  blue-white streak a ship under power trails. */
+ *  plume is two fans: a wide faint haze with a trace of the drive's colour,
+ *  and a short bright core at the nozzle for the bloom pass to light. */
 function driveMats(driveHex: number) {
   const drive = new THREE.Color(driveHex);
   const engineMat = new THREE.MeshStandardMaterial({
@@ -153,27 +152,25 @@ function driveMats(driveHex: number) {
     color: 0x3a3d44, roughness: 0.5, metalness: 0.75, emissive: new THREE.Color(0x000000), emissiveIntensity: 1,
   });
   const plumeMat = new THREE.MeshBasicMaterial({
-    color: drive.clone().multiplyScalar(1.5), transparent: true, opacity: 0.5,
+    color: plumeHazeColor(drive), transparent: true, opacity: 0.3,
     depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   });
   const plumeCoreMat = new THREE.MeshBasicMaterial({
     color: plumeCoreColor(drive), transparent: true, opacity: 0.6,
     depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   });
-  exhaust(plumeMat, 0);
-  exhaust(plumeCoreMat, 4);
+  exhaust(plumeMat, 1.7);
+  exhaust(plumeCoreMat, 2.6);
   return { engineMat, bellMat, plumeMat, plumeCoreMat };
 }
 
 /** The exhaust's clock, seconds: the flight model sets it every frame. */
 export const PLUME_TIME = { value: 0 };
 
-/** Exhaust shading on a plume cone: hottest at the nozzle and fading down
- *  its length, soft where the cone turns edge-on (no hard silhouette), a
- *  shimmer running down it and, on the core, standing shock bands. */
-function exhaust(mat: THREE.MeshBasicMaterial, bands: number) {
-  const fallK = bands > 0 ? '2.8' : '1.6';
-  const shock = bands > 0 ? `1.0 + 0.6 * pow(abs(sin(vAlong * ${bands.toFixed(1)} * 3.1416)), 6.0) * (1.0 - vAlong)` : '1.0';
+/** Exhaust shading on a plume: hottest at the nozzle and gone well before its
+ *  end, soft where it turns edge-on (no hard silhouette), with a faint
+ *  unevenness running down it. No shock diamonds: those need air. */
+function exhaust(mat: THREE.MeshBasicMaterial, fallK: number) {
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uPlumeTime = PLUME_TIME;
     sh.vertexShader = sh.vertexShader
@@ -185,14 +182,13 @@ function exhaust(mat: THREE.MeshBasicMaterial, bands: number) {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nuniform float uPlumeTime;\nvarying float vFacing;\nvarying float vAlong;\nvarying float vRound;')
       .replace('#include <opaque_fragment>', `
-        float fall = pow(1.0 - vAlong, ${fallK});
+        float fall = pow(1.0 - vAlong, ${fallK.toFixed(1)});
         float edge = smoothstep(0.08, 0.8, vFacing);
-        float shimmer = 0.8 + 0.2 * sin(vAlong * 34.0 - uPlumeTime * 52.0 + vRound * 18.85);
-        outgoingLight *= ${shock};
+        float shimmer = 0.95 + 0.05 * sin(vAlong * 9.0 - uPlumeTime * 60.0 + vRound * 18.85);
         diffuseColor.a *= fall * edge * shimmer;
         #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey = () => `exhaust${bands}`;
+  mat.customProgramCacheKey = () => `exhaust${fallK}`;
 }
 
 let shipEnv: THREE.Texture | null = null;
@@ -251,12 +247,14 @@ export function plumeCoreColor(drive: THREE.Color): THREE.Color {
   return drive.clone().lerp(new THREE.Color(0.95, 0.98, 1.0), 0.72).multiplyScalar(2.6);
 }
 
-/** An exhaust plume along +Y from the nozzle at y = 0: it swells as it
- *  leaves the bell and tapers to a point, the way a flame does in vacuum,
- *  rather than a straight cone. `uv.y` runs 0 at the nozzle to 1 at the tip. */
-const PLUME_PROFILE: [number, number][] = [[0.95, 0], [1.22, 0.1], [1.3, 0.26], [1.1, 0.5], [0.66, 0.74], [0.26, 0.9], [0.02, 1]];
-function plumeCone(radius: number, length: number): THREE.LatheGeometry {
-  return new THREE.LatheGeometry(PLUME_PROFILE.map(([r, y]) => new THREE.Vector2(r * radius, y * length)), 16);
+/** A fan of exhaust along +Y from the nozzle at y = 0: with no air to hold it
+ *  in, it opens out as it goes and fades (`exhaust`) rather than closing to a
+ *  point. `uv.y` runs 0 at the nozzle to 1 at the far end. */
+const FAN_PROFILE: [number, number][] = [[0.92, 0], [1.14, 0.12], [1.4, 0.32], [1.66, 0.6], [1.85, 1]];
+/** The entry's ribbons swell and taper to a point instead. */
+const TAPER_PROFILE: [number, number][] = [[0.95, 0], [1.22, 0.1], [1.3, 0.26], [1.1, 0.5], [0.66, 0.74], [0.26, 0.9], [0.02, 1]];
+function plumeCone(radius: number, length: number, profile = FAN_PROFILE): THREE.LatheGeometry {
+  return new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r * radius, y * length)), 16);
 }
 
 /** The entry's plasma: a ring of thin ribbons round the nose, streaming aft
@@ -269,7 +267,7 @@ export function plasmaStreaks(into: THREE.Object3D, noseZ: number, r: number, le
     depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   });
   const streaks: THREE.Mesh[] = [];
-  const geom = plumeCone(r * 0.16, length);
+  const geom = plumeCone(r * 0.16, length, TAPER_PROFILE);
   const N = 9;
   for (let i = 0; i < N; i++) {
     const a = (i / N) * Math.PI * 2 + 0.4;
@@ -309,7 +307,7 @@ function mesh(b: Builder, geom: THREE.BufferGeometry, mat: THREE.Material, x: nu
 }
 
 /** An engine: shroud ring, bell, hot core, plume and glow, facing aft. */
-function engine(b: Builder, x: number, y: number, z: number, r: number, plumeLen: number, parent: THREE.Object3D = b.hull) {
+function engine(b: Builder, x: number, y: number, z: number, r: number, parent: THREE.Object3D = b.hull) {
   const H = b.H;
   const shroud = mesh(b, new THREE.CylinderGeometry(r * 1.15, r * 1.05, 0.5 * H, 16, 1, true), b.pal.dark, x, y, z + 0.2 * H, parent);
   shroud.rotation.x = Math.PI / 2;
@@ -317,13 +315,13 @@ function engine(b: Builder, x: number, y: number, z: number, r: number, plumeLen
   bell.rotation.x = Math.PI / 2;
   const core = mesh(b, new THREE.CylinderGeometry(r * 0.6, r * 0.5, 0.12 * H, 16), b.pal.engineMat, x, y, z + 0.05 * H, parent);
   core.rotation.x = Math.PI / 2;
-  const plume = mesh(b, plumeCone(r * 0.78, plumeLen), b.pal.plumeMat, x, y, z - 0.3 * H, parent);
+  const plume = mesh(b, plumeCone(r * 0.78, r * 4), b.pal.plumeMat, x, y, z - 0.3 * H, parent);
   plume.rotation.x = -Math.PI / 2;
   // After the transparent scenery (Saturn's rings draw at 1), or a ring
   // behind the ship blends over the flame and it vanishes.
   plume.renderOrder = 3;
   b.plumes.push(plume);
-  const plumeCore = mesh(b, plumeCone(r * 0.42, plumeLen * 1.35), b.pal.plumeCoreMat, x, y, z - 0.3 * H, parent);
+  const plumeCore = mesh(b, plumeCone(r * 0.5, r * 2.2), b.pal.plumeCoreMat, x, y, z - 0.3 * H, parent);
   plumeCore.rotation.x = -Math.PI / 2;
   plumeCore.renderOrder = 3;
   b.plumeCores.push(plumeCore);
@@ -719,15 +717,15 @@ function modelEngine(parts: ShipParts, add: (o: THREE.Object3D) => THREE.Object3
   bell.position.set(at.x, at.y, at.z - 0.45 * r);
   add(bell);
   if (parts.plumeMat) {
-    // The soft haze, wide and short, and inside it the long bright core.
-    const plume = new THREE.Mesh(plumeCone(r * 0.85, r * 8), parts.plumeMat);
+    // The soft haze, wide and short, and inside it the bright core, shorter still.
+    const plume = new THREE.Mesh(plumeCone(r * 0.85, r * 4), parts.plumeMat);
     plume.rotation.x = -Math.PI / 2;
     plume.position.set(at.x, at.y, at.z - 1.2 * r);
     plume.renderOrder = 3;
     add(plume);
     parts.plumes.push(plume);
     if (parts.plumeCoreMat) {
-      const core = new THREE.Mesh(plumeCone(r * 0.42, r * 13), parts.plumeCoreMat);
+      const core = new THREE.Mesh(plumeCone(r * 0.5, r * 2.2), parts.plumeCoreMat);
       core.rotation.x = -Math.PI / 2;
       core.position.set(at.x, at.y, at.z - 1.1 * r);
       core.renderOrder = 3;
@@ -838,7 +836,7 @@ export function buildEndurance(H: number): ShipParts {
   }
   for (let k = 0; k < 4; k++) {
     const a = Math.PI / 6 + (k * Math.PI) / 2;
-    engine(b, Math.cos(a) * RING, Math.sin(a) * RING, -0.75 * H, 0.26 * H, 2.4 * H, spinner);
+    engine(b, Math.cos(a) * RING, Math.sin(a) * RING, -0.75 * H, 0.26 * H, spinner);
   }
   navLight(b, RING + 0.5 * H, 0, 0, 0xff3b30, 0.08 * H, spinner);
   navLight(b, -RING - 0.5 * H, 0, 0, 0x30ff6a, 0.08 * H, spinner);

@@ -42,3 +42,9 @@ gone, and the page's permission to frame YouTube with it. The game now has music
 and synthesised for it (`scripts/make-score.py` in the game's repository; nothing sampled, nothing to
 license): a piece each for the flight, the airless worlds, Mars and Venus, the giants and Earth, and a
 short theme that plays once on arrival at Jupiter. It follows the game's one sound setting.
+
+## Amendment, 2026-12-31: distant music, and flight with weight
+
+The maintainer wants no YouTube player on the page, so the game keeps its own music, now heard from
+far off: quieter, its highs lost, with an echo. Jupiter's keys keep the game's own sounds. The ship
+flies with momentum, and its engines burn short and pale with a low rumble.

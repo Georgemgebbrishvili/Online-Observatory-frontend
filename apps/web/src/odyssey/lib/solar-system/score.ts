@@ -8,7 +8,10 @@ import type { GameScene } from '@/odyssey/game/save';
 
 export type Track = 'orbit' | 'stone' | 'dust' | 'giants' | 'home' | 'jupiter';
 
-const GAIN = 0.4;
+/** Music from far off: quiet, its highs lost on the way, most of it echo. */
+const GAIN = 0.12;
+const HIGHS = 1500;
+const ECHO = 3;
 /** Crossfade, s: how long the piece being left takes to go. */
 const FADE = 2.5;
 
@@ -25,6 +28,25 @@ export function hushScore(on: boolean) {
   if (hushed === on) return;
   hushed = on;
   for (const fn of onHush) fn();
+}
+
+/** The far-off part: an echo that dies away over ECHO seconds. */
+function distance(c: AudioContext): AudioNode {
+  const far = c.createBiquadFilter();
+  far.type = 'lowpass';
+  far.frequency.value = HIGHS;
+  const tail = c.createBuffer(2, Math.round(c.sampleRate * ECHO), c.sampleRate);
+  for (let ch = 0; ch < 2; ch += 1) {
+    const d = tail.getChannelData(ch);
+    for (let i = 0; i < d.length; i += 1) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+  }
+  const echo = c.createConvolver();
+  echo.buffer = tail;
+  const near = c.createGain();
+  near.gain.value = 0.4;
+  far.connect(near).connect(c.destination);
+  far.connect(echo).connect(c.destination);
+  return far;
 }
 
 export interface Score {
@@ -57,7 +79,7 @@ export function makeScore(): Score {
         ctx = new AudioContext();
         master = ctx.createGain();
         master.gain.value = 0;
-        master.connect(ctx.destination);
+        master.connect(distance(ctx));
       }
       const c = ctx;
       if (now) {

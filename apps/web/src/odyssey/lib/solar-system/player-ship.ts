@@ -183,28 +183,37 @@ const FREE_DRAG_PER_FRAME = 0.9998;
 /** The drag the regimes' accelerations are written against, 1/s. */
 const FULL_DECAY = -60 * Math.log(DRAG_PER_FRAME);
 /** How fast the nose follows the mouse, 1/s; the camera goes at once. */
-const MOUSE_FOLLOW = 5.5;
-/** The ship with assist on handles like a car (1/s): it gathers way and glides
- *  along its nose, holds its line sideways, and lets go of it on the handbrake. */
-const THRUST_DECAY = 1.9;
-const COAST_DECAY = 1.0;
-const BRAKE_DECAY = 3.4;
-const SIDE_GRIP = 4.6;
-const SLIDE_GRIP = 0.55;
+const MOUSE_FOLLOW = 3;
+/** The ship with assist on flies like a mass (1/s): the drive takes seconds to
+ *  bring it up to speed, it keeps that speed when the throttle closes, the
+ *  retros take seconds more, and in a turn the assist jets bring the line of
+ *  flight round after the nose. The handbrake leaves the line where it is. */
+const THRUST_DECAY = 0.6;
+const COAST_DECAY = 0.08;
+const BRAKE_DECAY = 1.3;
+const SIDE_GRIP = 1.5;
+const SLIDE_GRIP = 0.12;
+/** The mains spool up and shut down (1/s); nothing about them is instant. */
+const SPOOL_UP = 3;
+const SPOOL_DOWN = 7;
+/** Over the ceiling (boost let go, a gear down) the speed bleeds off at this rate, 1/s. */
+const OVERSPEED_BLEED = 1.2;
+/** How quickly the jets bring the airframe to the rate asked for, 1/s. */
+const ANG_RESPONSE = 2.4;
 /** How much of the way lost sideways in a turn comes out along the nose. */
 const GRIP_CARRY = 0.75;
 /** The handbrake swings the tail round. */
 const SLIDE_TURN = 1.7;
 /** Astern: a share of the drive, and slow. */
 const REVERSE = 0.35;
-const YAW_RATE = 1.4;
-const PITCH_RATE = 1.15;
+const YAW_RATE = 0.85;
+const PITCH_RATE = 0.8;
 /** Steering is read through a short ease (per second) — about a tenth of
  *  a second from nothing to full — so a thumb sliding out of the dead zone
  *  is a swell and not a step. Thrust is not: a retro burn must bite at
  *  once, and the drive's answer to it is what stays smooth. */
 const INPUT_EASE = 11;
-const ROLL_RATE = 1.8;
+const ROLL_RATE = 1.35;
 /** Soft expo for analog steering: 0.5 of the travel is about 0.35 of the
  *  rate. Monotonic, odd, and exact at 0 and ±1. */
 const steerCurve = (v: number) => v * (0.4 + 0.6 * Math.abs(v));
@@ -214,8 +223,8 @@ const FREE_ANG_MAX = 2.2;
 /** Flight assist rolls the wings level when the pilot lets go of the roll
  *  keys — the single biggest thing that stops a new pilot getting lost. It
  *  waits this long after a deliberate roll, then corrects at this rate. */
-const LEVEL_DELAY = 0.35;
-const LEVEL_RATE = 1.9;
+const LEVEL_DELAY = 1.2;
+const LEVEL_RATE = 0.7;
 
 const BOLT_SPEED = 30 * U;
 const BOLT_LIFE = 0.8;
@@ -234,7 +243,7 @@ const ENERGY_REGEN = CANNON_ENERGY_REGEN;
 const BOOST_DRAIN = 0.12;
 /** Dodge: the sideways kick (scene units/s), its cost from the boost
  *  reservoir, the wait before the next, and how long the airframe flicks. */
-const DODGE_DV = 0.9 * U;
+const DODGE_DV = 0.4 * U;
 const DODGE_COST = 0.12;
 const DODGE_COOL = 0.8;
 const DODGE_FLICK = 0.4;
@@ -778,8 +787,6 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
   const blast = makeCrashFx(H, ONE_G);
   // Engine trails, the shield's flare, smoke off a hurt hull.
   const shipFx = makeShipFx(H, shipParts.length);
-  // The plume's own colour, not a copy: a new livery retints the trails too.
-  const driveColor = shipParts.plumeMat?.color ?? new THREE.Color(0x9fd8ff);
   const rig = makeCameraRig();
   const reducedMotion = prefersReducedMotion();
   const missions = makeMissionTracker();
@@ -1138,6 +1145,8 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
   let vibe = 0;
   /** The engine glow's terms, eased so a throttle, boost or regime step
    *  swells the plume instead of switching it; and the flare a boost lights. */
+  /** 0..1: how far the mains have spooled up. */
+  let spool = 0;
   let thrustGlow = 0;
   let boostGlow = 0;
   let driveGlow = 0;
@@ -1318,6 +1327,7 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
     tel.hurtT = 0;
     input.dodge = 0;
     dodgeCool = 0;
+    spool = 0;
     dodgeT = 99;
     // Back at the cruise distance, or the camera snaps to the old regime's
     // and then visibly zooms in for a second after every respawn.
@@ -1551,10 +1561,9 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
       stretch = 0.06 + 0.4 * k * k;
     } else {
       flow.copy(vel);
-      // Motes at cruise, streaks once the ship is really moving, and long
-      // drawn lines in the ultra regime.
-      stretch = 0.02 + 0.06 * THREE.MathUtils.clamp(speed / (10 * U), 0, 1)
-        + 0.07 * THREE.MathUtils.clamp((speed - 12 * U) / (80 * U), 0, 1);
+      // Motes at cruise, drawn out a little once the ship is really moving.
+      stretch = 0.012 + 0.02 * THREE.MathUtils.clamp(speed / (10 * U), 0, 1)
+        + 0.02 * THREE.MathUtils.clamp((speed - 12 * U) / (80 * U), 0, 1);
     }
     // Reduced motion: motes drift past, they never draw out into lines.
     if (reducedMotion) stretch = Math.min(stretch, 0.03);
@@ -1580,9 +1589,7 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
       dustMat.opacity = 0.95;
       dustMat.color.setRGB(0.9, 1.2, 2.0);
     } else {
-      // The tapered tails carry half the light the flat lines did: a little
-      // more opacity keeps the field as present, and the boost lifts it.
-      dustMat.opacity = Math.min(1, THREE.MathUtils.clamp(speed / (3 * U), 0.06, 1) * 0.62 * (tel.boost ? 1.25 : 1));
+      dustMat.opacity = Math.min(1, THREE.MathUtils.clamp(speed / (3 * U), 0.06, 1) * 0.4);
       dustMat.color.setRGB(0.67, 0.77, 1.0);
     }
     dust.visible = crashT < 0 && dustMat.opacity > 0.01;
@@ -2232,7 +2239,7 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
         const yawIn = eased.yaw;
         angTarget.set(-eased.pitch * PITCH_RATE * turn, -yawIn * YAW_RATE * turn, input.roll * ROLL_RATE);
         if (assist || pilot === 'eva') {
-          angVel.lerp(angTarget, 1 - Math.exp(-dt * 4.2));
+          angVel.lerp(angTarget, 1 - Math.exp(-dt * ANG_RESPONSE));
         } else {
           angVel.addScaledVector(angTarget, FREE_ANG_ACCEL * dt);
           angVel.multiplyScalar(Math.exp(-dt * 0.12));
@@ -2333,7 +2340,10 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
           sinceBoost = 0;
         }
         fwd.set(0, 0, 1).applyQuaternion(me.quaternion);
-        const push = autodock || arrival ? 0 : input.thrust * eff.accel * (boost ? 2 : 1);
+        const lever = autodock || arrival ? 0 : Math.max(0, input.thrust);
+        const wasSpool = spool;
+        spool += (lever - spool) * (1 - Math.exp(-dt * (lever > spool ? SPOOL_UP : SPOOL_DOWN)));
+        const push = autodock || arrival ? 0 : (input.thrust < 0 ? input.thrust : pilot === 'ship' ? (wasSpool + spool) / 2 : lever) * eff.accel * (boost ? 2 : 1);
         if (assist && pilot === 'ship' && !autodock && !arrival) {
           let along = vel.dot(fwd);
           tmp2.copy(vel).addScaledVector(fwd, -along);
@@ -2401,10 +2411,12 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
         }
         if (arrival) stepApproach(dt);
         let max = boost ? eff.boost : eff.max;
+        const was = speed;
         speed = vel.length();
         if (speed > max && !arrival) {
-          vel.multiplyScalar(max / speed);
-          speed = max;
+          const eased = max + Math.max(0, Math.min(was, speed) - max) * Math.exp(-dt * OVERSPEED_BLEED);
+          vel.multiplyScalar(eased / speed);
+          speed = eased;
         }
         prevPos.copy(me.position);
         me.position.addScaledVector(vel, dt);
@@ -2692,8 +2704,8 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
       // Boost lighting: a kick in the frame, a beat of pull-back and lens,
       // and a flare off the nozzles that settles into the boost's own glow.
       if (tel.boost && !wasBoost) {
-        rig.kick(0.22);
-        rig.surge(0.45);
+        rig.kick(0.08);
+        rig.surge(0.15);
         boostFlash = 1;
       }
       wasBoost = tel.boost;
@@ -2704,20 +2716,20 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
         const a = rank(lastMode);
         const b = rank(mode);
         if (a >= 0 && b >= 0 && pilot === 'ship') {
-          rig.surge(b > a ? 0.9 : -0.45);
-          if (b > a) rig.kick(0.18);
+          rig.surge(b > a ? 0.3 : -0.15);
+          if (b > a) rig.kick(0.06);
         }
         lastMode = mode;
       }
       boostFlash *= Math.exp(-dt * 5);
       const gk = (target: number, cur: number, up: number, down: number) =>
         cur + (target - cur) * (1 - Math.exp(-dt * (target > cur ? up : down)));
-      thrustGlow = gk(thrusting ? 1 : 0, thrustGlow, 16, 6);
-      boostGlow = gk(tel.boost ? 1 : 0, boostGlow, 14, 4);
-      driveGlow = gk(mode === 'fast' ? 0.5 : mode === 'ultra' ? 1.1 : 0, driveGlow, 2.5, 2.5);
-      const pulse = 0.8 + 0.08 * Math.sin(timeSec * 7)
-        + thrustGlow * 0.55 + boostGlow * 1.0 + boostFlash * 0.9 + burn * 0.9
-        + driveGlow + chargeK * 1.6;
+      thrustGlow = gk(thrusting ? throttle : 0, thrustGlow, SPOOL_UP, SPOOL_DOWN);
+      boostGlow = gk(tel.boost ? 1 : 0, boostGlow, 4, 6);
+      driveGlow = gk(mode === 'fast' ? 0.15 : mode === 'ultra' ? 0.3 : 0, driveGlow, 2.5, 2.5);
+      const power = Math.min(1.4, thrustGlow * 0.7 + boostGlow * 0.3 + boostFlash * 0.12 + driveGlow * thrustGlow + chargeK);
+      const pulse = 0.55 + power;
+      audio.engine(crashT < 0 && pilot === 'ship' ? power : 0);
       live.engineMat.emissiveIntensity = 1.7 * pulse;
       live.bellMat.emissive.setRGB(0.9, 0.22, 0.05).multiplyScalar(heatSoak * 0.6);
       const glowBase = pilot === 'ship' ? H : 0.45 * E;
@@ -2728,17 +2740,14 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
       }
       PLUME_TIME.value = timeSec;
       if (live.plumeMat) {
-        live.plumeMat.opacity = Math.min(0.5, 0.1 + 0.2 * (pulse - 0.8));
-        const stretch = 0.35 + 0.85 * Math.min(1.6, pulse - 0.75);
-        const flicker = 1 + 0.06 * Math.sin(timeSec * 43) * (thrusting ? 1 : 0.3);
-        for (const pl of live.plumes) pl.scale.set(1, Math.max(0.12, stretch * flicker), 1);
-        // The core runs longer than the haze and only really shows under
-        // power: idling it is a short bright tongue at the nozzle.
+        // Exhaust in a vacuum: nothing at idle, a short pale fan under power.
+        // Thrust makes it brighter more than it makes it longer.
+        const waver = 1 + 0.015 * Math.sin(timeSec * 43) + 0.01 * Math.sin(timeSec * 71 + 1);
+        live.plumeMat.opacity = Math.min(0.32, 0.26 * power);
+        for (const pl of live.plumes) { pl.visible = power > 0.02; pl.scale.set(1, (0.45 + 0.55 * power) * waver, 1); }
         if (live.plumeCoreMat) {
-          live.plumeCoreMat.opacity = Math.min(0.62, 0.16 + 0.26 * (pulse - 0.8));
-          const coreFlicker = 1 + 0.09 * Math.sin(timeSec * 61 + 1) * (thrusting ? 1 : 0.3);
-          const coreStretch = 0.22 + 0.95 * Math.min(1.6, pulse - 0.75);
-          for (const pc of live.plumeCores) pc.scale.set(0.85 + 0.3 * Math.min(1, pulse - 0.8), Math.max(0.1, coreStretch * coreFlicker), 0.85 + 0.3 * Math.min(1, pulse - 0.8));
+          live.plumeCoreMat.opacity = Math.min(0.6, 0.5 * power);
+          for (const pc of live.plumeCores) { pc.visible = power > 0.02; pc.scale.set(1, (0.4 + 0.6 * power) * waver, 1); }
         }
       }
       // A retro burn is flown on the braking nozzles as well as the mains.
@@ -2751,7 +2760,7 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
         j.sprite.visible = j.mat.opacity > 0.01;
       }
       vibe = tel.boost ? 1 : thrusting ? 0.35 : 0;
-      const shiver = vibe * 0.05 * H;
+      const shiver = vibe * 0.012 * H;
       shipParts.hull.position.set(
         Math.sin(timeSec * 71) * shiver,
         Math.sin(timeSec * 53 + 1) * shiver,
@@ -2766,12 +2775,8 @@ export function createPlayerShip(session: FlightSession): PlayerShipHandle {
       for (const m of shipParts.navMats) m.color.setHex(m.userData.base as number).multiplyScalar(beacon);
       group.visible = crashT < 0 && !(view === 'cockpit' && pilot === 'ship');
       shipFx.update(dt, {
-        emitters: shipParts.glowSprites,
         hull: shipParts.hull,
         camera,
-        throttle: thrusting ? throttle : 0,
-        boost: tel.boost,
-        color: driveColor,
         hullFrac: hull / MAX_HULL,
         visible: crashT < 0 && pilot === 'ship' && jumpPhase === 'none',
       });

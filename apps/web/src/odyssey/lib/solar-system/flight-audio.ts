@@ -1,6 +1,6 @@
 // Flight audio: the few things Explore Mode is allowed to make a noise
-// about. The deck itself is silent — no engine hum, no RCS puffs, no radio
-// chatter — so that the moments that do sound land: the drive winding up
+// about: the engines as the crew would feel them, a low rumble through the
+// hull and no more, and over it the moments that matter: the drive winding up
 // and letting go, a system reached, a discovery, a hit, a hull lost, and
 // the organ that rises as a black hole fills the glass. Everything is
 // synthesised in Web Audio, built lazily after the first user gesture, and
@@ -30,6 +30,8 @@ export interface FlightAudio {
   blast: (big: boolean) => void;
   /** Entering and leaving light speed. */
   whoosh: () => void;
+  /** The mains, felt through the hull: 0 shut down, 1 full power. Call every frame. */
+  engine: (k: number) => void;
   /** The side thrusters' hard kick for a dodge. */
   thrusters: () => void;
   /** A star system reached: the chord that resolves after the exit flash. */
@@ -82,6 +84,8 @@ export function makeFlightAudio(): FlightAudio {
   let droneRise = 0;
   const dronePipes: { osc: OscillatorNode; f: number }[] = [];
   let roar: { gain: GainNode; filter: BiquadFilterNode; src: AudioBufferSourceNode; rumble: OscillatorNode } | null = null;
+  let mains: { gain: GainNode; filter: BiquadFilterNode } | null = null;
+  let mainsK = 0;
   let lastHit = -1;
   let lastBlast = -1;
   let paused = false;
@@ -279,6 +283,30 @@ export function makeFlightAudio(): FlightAudio {
       safe((c) => {
         burst(c, 'lowpass', 200, 4200, 1.2, 1.2);
         tone(c, 'sine', 60, 900, 0.5, 0.9);
+      });
+    },
+    engine(k) {
+      // Quantised, so a steady burn is not retuned every frame.
+      const q = Math.round(Math.max(0, Math.min(1, k)) * 40) / 40;
+      if (q === mainsK) return;
+      mainsK = q;
+      safe((c) => {
+        if (!master || !noise) return;
+        if (!mains) {
+          const src = c.createBufferSource();
+          src.buffer = noise;
+          src.loop = true;
+          const filter = c.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.Q.value = 0.5;
+          const gain = c.createGain();
+          gain.gain.value = 0;
+          src.connect(filter).connect(gain).connect(master);
+          src.start();
+          mains = { gain, filter };
+        }
+        mains.gain.gain.setTargetAtTime(q * 1.5, c.currentTime, 0.12);
+        mains.filter.frequency.setTargetAtTime(70 + q * 110, c.currentTime, 0.2);
       });
     },
     thrusters() {
@@ -488,6 +516,8 @@ export function makeFlightAudio(): FlightAudio {
       hold.dispose();
       chargeVoice?.stop();
       chargeVoice = null;
+      mains = null;
+      mainsK = 0;
       droneGain = null;
       droneK = 0;
       droneRise = 0;

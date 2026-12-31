@@ -369,10 +369,15 @@ export function applySkin(parts: ShipParts, id: SkinId) {
     }
     const drive = on && skin.drive ? tmp.setHex(skin.drive) : tmp.copy(d);
     parts.engineMat.emissive.copy(drive);
-    parts.plumeMat.color.copy(drive).multiplyScalar(1.5);
+    parts.plumeMat.color.copy(plumeHazeColor(drive));
     if (parts.plumeCoreMat) parts.plumeCoreMat.color.copy(plumeCore(drive));
     for (const g of parts.glowMats) g.color.copy(parts.plumeMat.color);
   }
+}
+
+/** The haze's colour: a trace of the drive's hue in pale gas. */
+export function plumeHazeColor(drive: THREE.Color): THREE.Color {
+  return drive.clone().lerp(new THREE.Color(0.8, 0.88, 1), 0.55);
 }
 
 // Same as ship-mesh's plumeCoreColor, without the allocation.
