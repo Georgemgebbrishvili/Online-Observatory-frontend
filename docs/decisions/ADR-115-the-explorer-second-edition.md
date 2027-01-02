@@ -55,3 +55,8 @@ The maintainer asked for new songs. Every piece is replaced by a new original on
 a storm, and a chase that plays while the keys attack. The nearest key kisses at the crew, faster and
 louder the closer it is. All of it is synthesised by `scripts/make-score.py` in the game's repository;
 no recording is used.
+
+## Amendment, 2027-01-02: the keys chant
+
+The kisses are gone. While the keys chase, a recording of "keys, keys, keys" supplied by the maintainer, who confirmed
+the right to use it, repeats louder and quicker as the nearest one closes in. A hit is only the thud of the shove.

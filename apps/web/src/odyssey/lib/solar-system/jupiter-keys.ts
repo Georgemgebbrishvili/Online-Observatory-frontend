@@ -152,7 +152,7 @@ export function makeJupiterKeys(opts: { lite: boolean; onEvent: (e: KeyEvent) =>
       dry = Math.max(0, dry - dt);
       hush -= dt;
       if (hush <= 0 && brain.telemetry.state === 'fight' && !who.safe) {
-        // Kiss, kiss, kiss: the nearest key's, a panic by the time it is here.
+        // Keys, keys, keys: from the nearest one, without a breath by the time it is here.
         let d = 1e9; let nearest: KeyFoe | null = null;
         for (const k of brain.keys) {
           if (k.state === 'gone' || k.state === 'dizzy') continue;
@@ -162,8 +162,7 @@ export function makeJupiterKeys(opts: { lite: boolean; onEvent: (e: KeyEvent) =>
         if (nearest) {
           const near = nearest.state === 'lunge' ? 1 : Math.max(0, Math.min(0.85, 1 - (d - 4) / 22));
           const flat = Math.hypot(aim.dx, aim.dz) || 1;
-          sounds.smack(near, ((nearest.z - who.z) * aim.dx - (nearest.x - who.x) * aim.dz) / (flat * (d || 1)));
-          hush = 0.62 - 0.47 * near;
+          hush = 0.6 * (1 - near) + sounds.chant(near, ((nearest.z - who.z) * aim.dx - (nearest.x - who.x) * aim.dz) / (flat * (d || 1)));
         } else hush = 0.2;
       }
       if (fire) {
